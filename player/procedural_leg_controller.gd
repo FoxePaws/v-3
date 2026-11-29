@@ -19,10 +19,6 @@ signal foot_contact(foot_index: int, world_position: Vector3)
 @export var right_ik_target: Node3D
 
 
-@export_category("Orbit speed")
-@export var walk_orbit_speed: float = 4.0
-@export var run_orbit_speed: float = 6.0
-@export var crouch_orbit_speed: float = 2.5
 
 @export_category("Ray settings")
 @export var ray_start_height: float = 0.35
@@ -222,18 +218,6 @@ func _get_target_radius() -> float:
 	return minf(target_radius, maximum_orbit_radius)
 
 
-
-func _get_orbit_speed() -> float:
-	if player.body_state == Player.BodyState.LYING:
-		return 0.0
-
-	if player.body_state == Player.BodyState.CROUCHING:
-		return crouch_orbit_speed
-
-	if Input.is_action_pressed(&"sprint"):
-		return run_orbit_speed
-
-	return walk_orbit_speed
 
 
 func _set_orbit_radius(marker: Node3D, radius: float) -> void:
