@@ -32,6 +32,9 @@
 [ext_resource type="Resource" uid="uid://cix7i7fk0o2cx" path="res://items/moods/sleep_gr.tres" id="27_1pw4h"]
 [ext_resource type="Script" uid="uid://op8ons0gc564" path="res://player/procedural_leg_controller.gd" id="28_pp5kq"]
 
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_hhkwr"]
+friction = 0.0
+
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_onkwe"]
 radius = 0.01
 height = 1.0
@@ -917,6 +920,8 @@ ring_segments = 4
 
 [node name="Playermal" type="RigidBody3D" unique_id=682005100 node_paths=PackedStringArray("camera", "camera_pivot", "ground_ray_left", "ground_ray_right", "axis_base", "camera_pitch_pivot")]
 collision_layer = 2
+mass = 0.001
+physics_material_override = SubResource("PhysicsMaterial_hhkwr")
 script = ExtResource("1_rj8ox")
 camera = NodePath("Root/CameraPivot/of/Camera3D")
 camera_pivot = NodePath("Root/CameraPivot")
