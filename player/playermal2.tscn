@@ -1113,6 +1113,9 @@ visual_root = NodePath("Root")
 ground_ray_left = NodePath("procedural_leg/LeftRay")
 ground_ray_right = NodePath("procedural_leg/RightRay")
 target_ray_gap = 1.4
+support_stiffness = 50.0
+support_damping = 9.0
+max_support_correction = 100.0
 
 [node name="HandInteractionController" type="Node3D" parent="." unique_id=1599996718]
 script = ExtResource("2_aycrr")
@@ -2634,6 +2637,34 @@ transform = Transform3D(-1, 1.3188267e-14, -1.5099579e-07, 1.39482084e-14, 1, -5
 bone_name = "GenitalsRoot"
 bone_idx = 10
 
+[node name="LeftLegIK" type="TwoBoneIK3D" parent="Root/Mal/Armature/Skeleton3D" unique_id=396248753]
+setting_count = 1
+settings/0/target_node = NodePath("../../../../../procedural_leg/LeftIK")
+settings/0/pole_node = NodePath("../../../../../procedural_leg/PoleL")
+settings/0/root_bone_name = "UpperLeg.L"
+settings/0/root_bone = 122
+settings/0/middle_bone_name = "LowerLeg.L"
+settings/0/middle_bone = 123
+settings/0/pole_direction = 0
+settings/0/end_bone_name = "Foot.L"
+settings/0/end_bone = 125
+settings/0/use_virtual_end = false
+settings/0/extend_end_bone = false
+
+[node name="RightLegIK" type="TwoBoneIK3D" parent="Root/Mal/Armature/Skeleton3D" unique_id=1500796893]
+setting_count = 1
+settings/0/target_node = NodePath("../../../../../procedural_leg/RightIK")
+settings/0/pole_node = NodePath("../../../../../procedural_leg/PoleR")
+settings/0/root_bone_name = "UpperLeg.R"
+settings/0/root_bone = 131
+settings/0/middle_bone_name = "LowerLeg.R"
+settings/0/middle_bone = 132
+settings/0/pole_direction = 0
+settings/0/end_bone_name = "Foot.R"
+settings/0/end_bone = 134
+settings/0/use_virtual_end = false
+settings/0/extend_end_bone = false
+
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Root/Mal" unique_id=931655285]
 libraries/ = ExtResource("11_qshtr")
 
@@ -2797,6 +2828,7 @@ sleep_window_scene = ExtResource("26_5dump")
 default_sleep_effect = ExtResource("27_1pw4h")
 
 [node name="procedural_leg" type="Node3D" parent="." unique_id=1878109639 node_paths=PackedStringArray("player", "left_orbit_axis", "left_orbit_marker", "left_ground_ray", "left_ik_target", "right_orbit_axis", "right_orbit_marker", "right_ground_ray", "right_ik_target")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.045, 0)
 script = ExtResource("28_pp5kq")
 player = NodePath("..")
 left_orbit_axis = NodePath("LeftAxis")
@@ -2855,6 +2887,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, -1, 0)
 [node name="MeshInstance3D" type="MeshInstance3D" parent="procedural_leg/LeftIK" unique_id=817871191]
 transform = Transform3D(0.1454212, 0, 0, 0, 0.16832596, 0, 0, 0, 0.2733364, 0, 0, 0)
 mesh = SubResource("PrismMesh_rj8ox")
+
+[node name="PoleR" type="Marker3D" parent="procedural_leg" unique_id=194907502]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, -0.5, -0.87096643)
+
+[node name="PoleL" type="Marker3D" parent="procedural_leg" unique_id=1648892713]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, -0.5, -0.87096643)
 
 [editable path="InventoryUI"]
 [editable path="InventoryUI/PlayerWindow/GridContainer/Head"]
