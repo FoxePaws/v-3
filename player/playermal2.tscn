@@ -10,8 +10,6 @@
 [ext_resource type="ArrayMesh" uid="uid://bxxerjt638s4p" path="res://player/panties.res" id="8_xb0rv"]
 [ext_resource type="ArrayMesh" uid="uid://du3ilxt73er43" path="res://player/sweater.res" id="9_5wrcp"]
 [ext_resource type="ArrayMesh" uid="uid://ivm66hrecgeu" path="res://player/tail.res" id="10_ysi47"]
-[ext_resource type="AnimationLibrary" uid="uid://b23gmisyhw3lp" path="res://Anims/123.res" id="11_qshtr"]
-[ext_resource type="Script" uid="uid://dds8knbfh57y1" path="res://player/PlayerAnimationController.gd" id="12_1o3j1"]
 [ext_resource type="Script" uid="uid://iuuc5o466ygr" path="res://player/HandController.gd" id="13_282l3"]
 [ext_resource type="Script" uid="uid://bkcua0akqdbrj" path="res://items/core/equipment_component.gd" id="14_067ol"]
 [ext_resource type="Script" uid="uid://d2smot0kib7f6" path="res://player/clothing_visuals.gd" id="15_82i2m"]
@@ -28,6 +26,16 @@
 [ext_resource type="PackedScene" uid="uid://djgux8bn7y1pi" path="res://ui/sleep_window.tscn" id="26_5dump"]
 [ext_resource type="Resource" uid="uid://cix7i7fk0o2cx" path="res://items/moods/sleep_gr.tres" id="27_1pw4h"]
 [ext_resource type="Script" uid="uid://op8ons0gc564" path="res://player/procedural_leg_controller.gd" id="28_pp5kq"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_onkwe"]
+radius = 0.01
+height = 1.0
+
+[sub_resource type="SphereMesh" id="SphereMesh_onkwe"]
+radius = 0.1
+height = 0.2
+
+[sub_resource type="PrismMesh" id="PrismMesh_rj8ox"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_nb5cy"]
 radius = 0.25
@@ -884,203 +892,6 @@ bind/139/name = &"Toes.R"
 bind/139/bone = -1
 bind/139/pose = Transform3D(1.0000001, 3.552388e-07, -1.4177562e-07, 5.38918e-08, -3.278229e-07, -0.9999921, -3.4504887e-07, 1, 3.5762508e-07, -0.103499, -0.074329086, -0.023111872)
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_dyjhi"]
-animation = &"cro_f"
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_mujjb"]
-animation = &"cro_i"
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_r5vex"]
-animation = &"cro_f"
-play_mode = 1
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_uyb8k"]
-animation = &"cro_l"
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_suxxe"]
-animation = &"cro_r"
-play_mode = 1
-
-[sub_resource type="AnimationNodeBlendSpace2D" id="AnimationNodeBlendSpace2D_hssod"]
-blend_point_0/node = SubResource("AnimationNodeAnimation_dyjhi")
-blend_point_0/pos = Vector2(0, 1)
-blend_point_0/name = &"cro_f"
-blend_point_1/node = SubResource("AnimationNodeAnimation_mujjb")
-blend_point_1/pos = Vector2(0, 0)
-blend_point_1/name = &"cro_i"
-blend_point_2/node = SubResource("AnimationNodeAnimation_r5vex")
-blend_point_2/pos = Vector2(0, -1)
-blend_point_2/name = &"cro_b"
-blend_point_3/node = SubResource("AnimationNodeAnimation_uyb8k")
-blend_point_3/pos = Vector2(-1, 0)
-blend_point_3/name = &"cro_l"
-blend_point_4/node = SubResource("AnimationNodeAnimation_suxxe")
-blend_point_4/pos = Vector2(1, 0)
-blend_point_4/name = &"cro_r"
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_o6ud7"]
-animation = &"fall"
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_as5ja"]
-animation = &"jump_start"
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_lhe0g"]
-animation = &"idle"
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_3d4aq"]
-animation = &"idle"
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_goxba"]
-animation = &"walk_F"
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_asom8"]
-animation = &"run_f"
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_nrors"]
-animation = &"walk_R"
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_wvbae"]
-animation = &"Walk_L"
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ler4e"]
-animation = &"run_l"
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_nkmuk"]
-animation = &"run_r"
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_p86v6"]
-animation = &"walk_F"
-play_mode = 1
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_p712j"]
-animation = &"run_f"
-play_mode = 1
-
-[sub_resource type="AnimationNodeBlendSpace2D" id="AnimationNodeBlendSpace2D_lhe0g"]
-sync_mode = 3
-cyclic_length = 0.6
-blend_point_0/node = SubResource("AnimationNodeAnimation_3d4aq")
-blend_point_0/pos = Vector2(0, 0)
-blend_point_0/name = &"idle"
-blend_point_1/node = SubResource("AnimationNodeAnimation_goxba")
-blend_point_1/pos = Vector2(0, 0.5)
-blend_point_1/name = &"walk_F"
-blend_point_2/node = SubResource("AnimationNodeAnimation_asom8")
-blend_point_2/pos = Vector2(0, 1)
-blend_point_2/name = &"run_f"
-blend_point_3/node = SubResource("AnimationNodeAnimation_nrors")
-blend_point_3/pos = Vector2(0.5, 0)
-blend_point_3/name = &"walk_R 2"
-blend_point_4/node = SubResource("AnimationNodeAnimation_wvbae")
-blend_point_4/pos = Vector2(-0.5, 0)
-blend_point_4/name = &"Walk_L"
-blend_point_5/node = SubResource("AnimationNodeAnimation_ler4e")
-blend_point_5/pos = Vector2(-1, 0)
-blend_point_5/name = &"run_l"
-blend_point_6/node = SubResource("AnimationNodeAnimation_nkmuk")
-blend_point_6/pos = Vector2(1, 0)
-blend_point_6/name = &"run_r"
-blend_point_7/node = SubResource("AnimationNodeAnimation_p86v6")
-blend_point_7/pos = Vector2(0, -0.5)
-blend_point_7/name = &"walk_b"
-blend_point_8/node = SubResource("AnimationNodeAnimation_p712j")
-blend_point_8/pos = Vector2(0, -0.90000004)
-blend_point_8/name = &"run_b"
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_pygdb"]
-animation = &"Crawl_f"
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_7gh0p"]
-animation = &"Crawl_f"
-play_mode = 1
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_qhh34"]
-animation = &"Crawl_f"
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_bkxhk"]
-animation = &"Crawl_f"
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_vvqjq"]
-animation = &"idle"
-
-[sub_resource type="AnimationNodeBlendSpace2D" id="AnimationNodeBlendSpace2D_dkdmf"]
-blend_point_0/node = SubResource("AnimationNodeAnimation_pygdb")
-blend_point_0/pos = Vector2(0, 1)
-blend_point_0/name = &"Crawl_f"
-blend_point_1/node = SubResource("AnimationNodeAnimation_7gh0p")
-blend_point_1/pos = Vector2(0, -1)
-blend_point_1/name = &"Crawl_f 2"
-blend_point_2/node = SubResource("AnimationNodeAnimation_qhh34")
-blend_point_2/pos = Vector2(-1, 0)
-blend_point_2/name = &"Crawl_f 3"
-blend_point_3/node = SubResource("AnimationNodeAnimation_bkxhk")
-blend_point_3/pos = Vector2(1, 0)
-blend_point_3/name = &"Crawl_f 4"
-blend_point_4/node = SubResource("AnimationNodeAnimation_vvqjq")
-blend_point_4/pos = Vector2(0, 0)
-blend_point_4/name = &"idle"
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_38rkx"]
-animation = &"idle"
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_p86v6"]
-switch_mode = 2
-advance_mode = 2
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_o6ud7"]
-xfade_time = 0.1
-advance_mode = 0
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_as5ja"]
-xfade_time = 0.1
-advance_mode = 0
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_38rkx"]
-switch_mode = 2
-advance_mode = 2
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_dyjhi"]
-advance_mode = 2
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_mujjb"]
-advance_mode = 2
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_vc1w3"]
-xfade_time = 3.0
-advance_mode = 0
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_yhppy"]
-xfade_time = 3.0
-advance_mode = 0
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_5jhxn"]
-xfade_time = 0.2
-advance_mode = 0
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_1rqh3"]
-xfade_time = 0.2
-advance_mode = 0
-
-[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_5i8rw"]
-states/CrouchLocomotion/node = SubResource("AnimationNodeBlendSpace2D_hssod")
-states/CrouchLocomotion/position = Vector2(137, 176)
-states/End/position = Vector2(675, 80)
-states/Fall/node = SubResource("AnimationNodeAnimation_o6ud7")
-states/Fall/position = Vector2(586, 80)
-states/JumpStart/node = SubResource("AnimationNodeAnimation_as5ja")
-states/JumpStart/position = Vector2(432, 80)
-states/Land/node = SubResource("AnimationNodeAnimation_lhe0g")
-states/Land/position = Vector2(538, 176)
-states/Locomotion/node = SubResource("AnimationNodeBlendSpace2D_lhe0g")
-states/Locomotion/position = Vector2(137, 80)
-states/ProneLocomotion/node = SubResource("AnimationNodeBlendSpace2D_dkdmf")
-states/ProneLocomotion/position = Vector2(-86, 176)
-states/Start/position = Vector2(-86, 80)
-states/idle/node = SubResource("AnimationNodeAnimation_38rkx")
-states/idle/position = Vector2(5, 80)
-transitions = ["JumpStart", "Fall", SubResource("AnimationNodeStateMachineTransition_p86v6"), "Locomotion", "JumpStart", SubResource("AnimationNodeStateMachineTransition_o6ud7"), "Fall", "Land", SubResource("AnimationNodeStateMachineTransition_as5ja"), "Land", "Locomotion", SubResource("AnimationNodeStateMachineTransition_38rkx"), "Start", "idle", SubResource("AnimationNodeStateMachineTransition_dyjhi"), "idle", "Locomotion", SubResource("AnimationNodeStateMachineTransition_mujjb"), "CrouchLocomotion", "Locomotion", SubResource("AnimationNodeStateMachineTransition_vc1w3"), "Locomotion", "CrouchLocomotion", SubResource("AnimationNodeStateMachineTransition_yhppy"), "ProneLocomotion", "Locomotion", SubResource("AnimationNodeStateMachineTransition_5jhxn"), "Locomotion", "ProneLocomotion", SubResource("AnimationNodeStateMachineTransition_1rqh3")]
-graph_offset = Vector2(-407, 45)
-
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_nb5cy"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_vvqjq"]
@@ -1094,16 +905,6 @@ ring_segments = 4
 rings = 8
 ring_segments = 4
 
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_onkwe"]
-radius = 0.01
-height = 1.0
-
-[sub_resource type="SphereMesh" id="SphereMesh_onkwe"]
-radius = 0.1
-height = 0.2
-
-[sub_resource type="PrismMesh" id="PrismMesh_rj8ox"]
-
 [node name="Playermal" type="RigidBody3D" unique_id=682005100 node_paths=PackedStringArray("camera", "camera_pivot", "visual_root", "ground_ray_left", "ground_ray_right")]
 collision_layer = 2
 script = ExtResource("1_rj8ox")
@@ -1116,6 +917,71 @@ target_ray_gap = 1.4
 support_stiffness = 50.0
 support_damping = 9.0
 max_support_correction = 100.0
+crouch_root_offset = -1.35
+lying_root_offset = -1.75
+
+[node name="procedural_leg" type="Node3D" parent="." unique_id=1878109639 node_paths=PackedStringArray("player", "left_orbit_axis", "left_orbit_marker", "left_ground_ray", "left_ik_target", "right_orbit_axis", "right_orbit_marker", "right_ground_ray", "right_ik_target")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.045, 0)
+script = ExtResource("28_pp5kq")
+player = NodePath("..")
+left_orbit_axis = NodePath("LeftAxis")
+left_orbit_marker = NodePath("LeftAxis/LeftTarget")
+left_ground_ray = NodePath("LeftRay")
+left_ik_target = NodePath("LeftIK")
+right_orbit_axis = NodePath("RightAxis")
+right_orbit_marker = NodePath("RightAxis/RightTarget")
+right_ground_ray = NodePath("RightRay")
+right_ik_target = NodePath("RightIK")
+crouching_radius_multiplier = 1.2
+running_radius_multiplier = 1.0
+
+[node name="RightRay" type="RayCast3D" parent="procedural_leg" unique_id=1255277290]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, -0.1, 0)
+collision_mask = 15
+hit_from_inside = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="procedural_leg/RightRay" unique_id=744272369]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.48786238, 0)
+mesh = SubResource("CapsuleMesh_onkwe")
+
+[node name="LeftRay" type="RayCast3D" parent="procedural_leg" unique_id=533436585]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, -0.1, 0)
+collision_mask = 15
+hit_from_inside = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="procedural_leg/LeftRay" unique_id=1671538098]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.48786238, 0)
+mesh = SubResource("CapsuleMesh_onkwe")
+
+[node name="RightAxis" type="Node3D" parent="procedural_leg" unique_id=2032470087]
+transform = Transform3D(1, 0, 0, 0, -0.999907, 0.013636492, 0, -0.013636492, -0.999907, 0.12, -1, 0)
+
+[node name="RightTarget" type="Marker3D" parent="procedural_leg/RightAxis" unique_id=1780443340]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="procedural_leg/RightAxis/RightTarget" unique_id=1579240344]
+mesh = SubResource("SphereMesh_onkwe")
+
+[node name="LeftAxis" type="Node3D" parent="procedural_leg" unique_id=105293449]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.12, -1, 0)
+
+[node name="LeftTarget" type="Marker3D" parent="procedural_leg/LeftAxis" unique_id=1282505549]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="procedural_leg/LeftAxis/LeftTarget" unique_id=1063367643]
+mesh = SubResource("SphereMesh_onkwe")
+
+[node name="RightIK" type="Marker3D" parent="procedural_leg" unique_id=880608962]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, -1, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="procedural_leg/RightIK" unique_id=995061936]
+transform = Transform3D(0.18350793, 0, 0, 0, 0.16872069, 0, 0, 0, 0.23280114, 0, 0, 0)
+mesh = SubResource("PrismMesh_rj8ox")
+
+[node name="LeftIK" type="Marker3D" parent="procedural_leg" unique_id=1446451663]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, -1, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="procedural_leg/LeftIK" unique_id=817871191]
+transform = Transform3D(0.1454212, 0, 0, 0, 0.16832596, 0, 0, 0, 0.2733364, 0, 0, 0)
+mesh = SubResource("PrismMesh_rj8ox")
 
 [node name="HandInteractionController" type="Node3D" parent="." unique_id=1599996718]
 script = ExtResource("2_aycrr")
@@ -1132,9 +998,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.28896475, -0.05997765)
 shape = SubResource("CapsuleShape3D_5i8rw")
 
 [node name="Root" type="Node3D" parent="." unique_id=502840630]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
 
 [node name="Mal" type="Node3D" parent="Root" unique_id=591465676]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
 
 [node name="Armature" type="Node3D" parent="Root/Mal" unique_id=1245051123]
 
@@ -2518,7 +2384,7 @@ settings/1/enable_all_child_collisions = true
 settings/1/exclude_collision_count = 0
 
 [node name="SpringBoneCollisionCapsule3D" type="SpringBoneCollisionCapsule3D" parent="Root/Mal/Armature/Skeleton3D/Chest bounse" unique_id=1864414829]
-transform = Transform3D(0.99999976, -2.8871e-08, 1.6763806e-08, -7.4505806e-08, -0.9999999, 1.4901161e-07, -3.1664968e-08, 0, -1, 0.3, 0.8850001, -0.010000067)
+transform = Transform3D(0.9999998, 1.17346644e-07, 2.9802322e-08, 2.6077032e-08, -0.9999999, 1.4901161e-07, 1.6763806e-08, -8.940697e-08, -1, 0.3, 0.8850001, -0.010000026)
 bone_name = "Hand.R"
 bone = 88
 position_offset = Vector3(0, 0.115, 0.01)
@@ -2613,12 +2479,12 @@ settings/1/enable_all_child_collisions = true
 settings/1/exclude_collision_count = 0
 
 [node name="BoneAttachment3D" type="BoneAttachment3D" parent="Root/Mal/Armature/Skeleton3D" unique_id=1379149488]
-transform = Transform3D(-1, 0, -8.7340595e-08, -1.4551915e-11, 0.9999999, -1.4901161e-08, 8.73988e-08, 2.9802322e-08, -0.99999994, 1.08119486e-11, 1.5855108, -2.6077032e-08)
+transform = Transform3D(-1, 1.0658141e-14, -8.742279e-08, 4.721565e-08, 0.8416111, -0.54008394, 7.3576e-08, -0.54008394, -0.84161115, -5.967449e-16, 1.5855108, -7.450581e-09)
 bone_name = "Head"
 bone_idx = 25
 
 [node name="BoneAttachment3D3" type="BoneAttachment3D" parent="Root/Mal/Armature/Skeleton3D" unique_id=391792192]
-transform = Transform3D(-0.9999999, 2.7770821e-09, 0.00048324748, 4.823644e-05, 0.9950063, 0.099811524, -0.00048083402, 0.09981154, -0.9950062, -9.571823e-10, 1.2300498, -0.012514896)
+transform = Transform3D(-1, 2.7805722e-09, -1.4700912e-07, -1.1906283e-08, 0.9950065, 0.09980992, 1.4655257e-07, 0.09980992, -0.9950065, -9.571823e-10, 1.2300498, -0.012514896)
 bone_name = "Chest"
 bone_idx = 15
 
@@ -2640,7 +2506,7 @@ bone_idx = 10
 [node name="LeftLegIK" type="TwoBoneIK3D" parent="Root/Mal/Armature/Skeleton3D" unique_id=396248753]
 setting_count = 1
 settings/0/target_node = NodePath("../../../../../procedural_leg/LeftIK")
-settings/0/pole_node = NodePath("../../../../../procedural_leg/PoleL")
+settings/0/pole_node = NodePath("../../../../../PoleL")
 settings/0/root_bone_name = "UpperLeg.L"
 settings/0/root_bone = 122
 settings/0/middle_bone_name = "LowerLeg.L"
@@ -2654,7 +2520,7 @@ settings/0/extend_end_bone = false
 [node name="RightLegIK" type="TwoBoneIK3D" parent="Root/Mal/Armature/Skeleton3D" unique_id=1500796893]
 setting_count = 1
 settings/0/target_node = NodePath("../../../../../procedural_leg/RightIK")
-settings/0/pole_node = NodePath("../../../../../procedural_leg/PoleR")
+settings/0/pole_node = NodePath("../../../../../PoleR")
 settings/0/root_bone_name = "UpperLeg.R"
 settings/0/root_bone = 131
 settings/0/middle_bone_name = "LowerLeg.R"
@@ -2665,33 +2531,19 @@ settings/0/end_bone = 134
 settings/0/use_virtual_end = false
 settings/0/extend_end_bone = false
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="Root/Mal" unique_id=931655285]
-libraries/ = ExtResource("11_qshtr")
-
-[node name="AnimationTree" type="AnimationTree" parent="Root/Mal" unique_id=1701312906]
-tree_root = SubResource("AnimationNodeStateMachine_5i8rw")
-anim_player = NodePath("../AnimationPlayer")
-parameters/CrouchLocomotion/blend_position = Vector2(0, 0)
-parameters/Locomotion/blend_position = Vector2(0, 0)
-parameters/ProneLocomotion/blend_position = Vector2(0, 0)
-
-[node name="Node3D" type="Node3D" parent="Root/Mal" unique_id=1999697189 node_paths=PackedStringArray("animation_tree")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
-script = ExtResource("12_1o3j1")
-animation_tree = NodePath("../AnimationTree")
-
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Root" unique_id=695457770]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 visible = false
 mesh = SubResource("CapsuleMesh_nb5cy")
 
 [node name="CameraPivot" type="Node3D" parent="Root" unique_id=1858352272]
-transform = Transform3D(1, 0, 0, 0, 0.9999999, 0, 0, 0, 0.9999999, 0, 0.225, 0)
+transform = Transform3D(1, 0, 0, 0, 0.9999999, 0, 0, 0, 0.9999999, 0, 1.225, 0)
 
 [node name="of" type="Marker3D" parent="Root/CameraPivot" unique_id=1185480901]
 transform = Transform3D(1, 0, 0, 0, 0.99999946, -8.940697e-08, 0, 8.940697e-08, 0.9999993, 0, 0.36051092, -6.5945924e-09)
 
 [node name="Camera3D" type="Camera3D" parent="Root/CameraPivot/of" unique_id=361342548]
-transform = Transform3D(1, 0, 0, 0, 1.0000007, 8.9406996e-08, 0, -8.9406996e-08, 1.0000008, 0, 0.090501726, -0.030234538)
+transform = Transform3D(1, 0, 0, 0, 0.84161156, 0.54008466, 0, -0.54008454, 0.8416117, 0, 0.090501726, -0.030234538)
 cull_mask = 1048565
 current = true
 fov = 80.0
@@ -2725,7 +2577,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.12582883, 0.21241856)
 transform = Transform3D(1, -2.7939677e-09, -2.9802322e-08, 9.313226e-10, 1, 9.313227e-09, -8.67362e-19, 6.058454e-28, 1.0000004, 3.998235e-08, 0.47476733, -1.3860949)
 
 [node name="R_Hand_Base" type="Node3D" parent="Root" unique_id=1064121089]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 1, 0)
 
 [node name="RightHand" type="Node3D" parent="Root/R_Hand_Base" unique_id=1587001782 node_paths=PackedStringArray("held_item_point", "heavy_support_point", "hand_collision_cast")]
 script = ExtResource("13_282l3")
@@ -2756,7 +2608,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.052272648, 0.21927625, 0.4
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.030000001, -0.12486749, 0)
 
 [node name="L_Hand_Base" type="Node3D" parent="Root" unique_id=913706610]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3, 1, 0)
 
 [node name="LeftHand" type="Node3D" parent="Root/L_Hand_Base" unique_id=530273215 node_paths=PackedStringArray("held_item_point", "heavy_support_point", "hand_collision_cast")]
 script = ExtResource("13_282l3")
@@ -2827,72 +2679,11 @@ script = ExtResource("25_tt1ki")
 sleep_window_scene = ExtResource("26_5dump")
 default_sleep_effect = ExtResource("27_1pw4h")
 
-[node name="procedural_leg" type="Node3D" parent="." unique_id=1878109639 node_paths=PackedStringArray("player", "left_orbit_axis", "left_orbit_marker", "left_ground_ray", "left_ik_target", "right_orbit_axis", "right_orbit_marker", "right_ground_ray", "right_ik_target")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.045, 0)
-script = ExtResource("28_pp5kq")
-player = NodePath("..")
-left_orbit_axis = NodePath("LeftAxis")
-left_orbit_marker = NodePath("LeftAxis/LeftTarget")
-left_ground_ray = NodePath("LeftRay")
-left_ik_target = NodePath("LeftIK")
-right_orbit_axis = NodePath("RightAxis")
-right_orbit_marker = NodePath("RightAxis/RightTarget")
-right_ground_ray = NodePath("RightRay")
-right_ik_target = NodePath("RightIK")
+[node name="PoleR" type="Marker3D" parent="." unique_id=194907502]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.30814138, -0.45499998, -0.87096643)
 
-[node name="RightRay" type="RayCast3D" parent="procedural_leg" unique_id=1255277290]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, -0.1, 0)
-collision_mask = 15
-hit_from_inside = true
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="procedural_leg/RightRay" unique_id=744272369]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.48786238, 0)
-mesh = SubResource("CapsuleMesh_onkwe")
-
-[node name="LeftRay" type="RayCast3D" parent="procedural_leg" unique_id=533436585]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, -0.1, 0)
-collision_mask = 15
-hit_from_inside = true
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="procedural_leg/LeftRay" unique_id=1671538098]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.48786238, 0)
-mesh = SubResource("CapsuleMesh_onkwe")
-
-[node name="RightAxis" type="Node3D" parent="procedural_leg" unique_id=2032470087]
-transform = Transform3D(1, 0, 0, 0, -0.999907, 0.013636492, 0, -0.013636492, -0.999907, 0.1, -1, 0)
-
-[node name="RightTarget" type="Marker3D" parent="procedural_leg/RightAxis" unique_id=1780443340]
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="procedural_leg/RightAxis/RightTarget" unique_id=1579240344]
-mesh = SubResource("SphereMesh_onkwe")
-
-[node name="LeftAxis" type="Node3D" parent="procedural_leg" unique_id=105293449]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, -1, 0)
-
-[node name="LeftTarget" type="Marker3D" parent="procedural_leg/LeftAxis" unique_id=1282505549]
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="procedural_leg/LeftAxis/LeftTarget" unique_id=1063367643]
-mesh = SubResource("SphereMesh_onkwe")
-
-[node name="RightIK" type="Marker3D" parent="procedural_leg" unique_id=880608962]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, -1, 0)
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="procedural_leg/RightIK" unique_id=995061936]
-transform = Transform3D(0.18350793, 0, 0, 0, 0.16872069, 0, 0, 0, 0.23280114, 0, 0, 0)
-mesh = SubResource("PrismMesh_rj8ox")
-
-[node name="LeftIK" type="Marker3D" parent="procedural_leg" unique_id=1446451663]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, -1, 0)
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="procedural_leg/LeftIK" unique_id=817871191]
-transform = Transform3D(0.1454212, 0, 0, 0, 0.16832596, 0, 0, 0, 0.2733364, 0, 0, 0)
-mesh = SubResource("PrismMesh_rj8ox")
-
-[node name="PoleR" type="Marker3D" parent="procedural_leg" unique_id=194907502]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, -0.5, -0.87096643)
-
-[node name="PoleL" type="Marker3D" parent="procedural_leg" unique_id=1648892713]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, -0.5, -0.87096643)
+[node name="PoleL" type="Marker3D" parent="." unique_id=1648892713]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3626882, -0.45499998, -0.87096643)
 
 [editable path="InventoryUI"]
 [editable path="InventoryUI/PlayerWindow/GridContainer/Head"]

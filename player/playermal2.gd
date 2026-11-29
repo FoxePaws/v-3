@@ -280,12 +280,12 @@ func _update_visual_pose(delta: float) -> void:
 	if visual_root == null:
 		return
 
-	var target_y: float = 0.0
+	var target_y: float = -1.0
 	var target_pitch: float = 0.0
 
 	match body_state:
 		BodyState.STANDING:
-			target_y = 0.0
+			target_y = -1.0
 			target_pitch = 0.0
 		BodyState.CROUCHING:
 			target_y = crouch_root_offset

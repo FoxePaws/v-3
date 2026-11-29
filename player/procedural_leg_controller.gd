@@ -18,12 +18,6 @@ signal foot_contact(foot_index: int, world_position: Vector3)
 @export var right_ground_ray: RayCast3D
 @export var right_ik_target: Node3D
 
-@export_category("Orbit radii")
-@export var standing_radius: float = 0.02
-@export var walking_radius: float = 0.35
-@export var running_radius: float = 0.55
-@export var crouching_radius: float = 0.2
-@export var radius_transition_speed: float = 5.0
 
 @export_category("Orbit speed")
 @export var walk_orbit_speed: float = 4.0
@@ -34,6 +28,15 @@ signal foot_contact(foot_index: int, world_position: Vector3)
 @export var ray_start_height: float = 0.35
 @export var ray_length: float = 1.5
 @export var foot_surface_offset: float = 0.03
+
+@export_category("Orbit radius from speed")
+@export var radius_per_speed: float = 0.0875
+@export var walking_radius_multiplier: float = 1.0
+@export var crouching_radius_multiplier: float = 0.5
+@export var running_radius_multiplier: float = 1.5
+@export var maximum_orbit_radius: float = 0.8
+@export var radius_transition_speed: float = 5.0
+
 
 @export_category("Step sound")
 @export var step_audio: AudioStreamPlayer3D
@@ -96,7 +99,6 @@ func _physics_process(delta: float) -> void:
 		delta
 	)
 
-
 func _update_controller_direction(delta: float) -> void:
 	var input_vector: Vector2 = Input.get_vector(
 		&"move_left",
@@ -108,15 +110,16 @@ func _update_controller_direction(delta: float) -> void:
 	if input_vector.length() < movement_direction_threshold:
 		return
 
-	# Движение задано относительно камеры, поэтому переводим его в мир.
 	var camera: Camera3D = player.camera
 	if camera == null:
 		return
 
 	var camera_forward: Vector3 = -camera.global_basis.z
 	var camera_right: Vector3 = -camera.global_basis.x
+
 	camera_forward.y = 0.0
 	camera_right.y = 0.0
+
 	camera_forward = camera_forward.normalized()
 	camera_right = camera_right.normalized()
 
@@ -125,19 +128,27 @@ func _update_controller_direction(delta: float) -> void:
 		+ camera_forward * -input_vector.y
 	).normalized()
 
-	# Переводим направление движения в локальные координаты Player.
 	var local_direction: Vector3 = (
 		player.global_basis.inverse() * world_direction
 	).normalized()
 
-	# Угол вокруг Y: вперёд, вбок и диагональные направления.
-	var target_yaw: float = atan2(
+	var raw_yaw: float = atan2(
 		local_direction.x,
 		-local_direction.z
 	)
 
-	var current_yaw: float = rotation.y
+	var target_yaw: float = wrapf(raw_yaw, -PI, PI)
+	var yaw_limit: float = deg_to_rad(95.0)
+
+	if target_yaw > yaw_limit:
+		target_yaw -= PI
+	elif target_yaw < -yaw_limit:
+		target_yaw += PI
+
+
+	var current_yaw: float = wrapf(rotation.y, -PI, PI)
 	var weight: float = 1.0 - exp(-direction_turn_speed * delta)
+
 	rotation.y = lerp_angle(current_yaw, target_yaw, weight)
 
 
@@ -145,24 +156,37 @@ func _rotate_orbits(delta: float) -> void:
 	if _current_radius < minimum_orbit_radius:
 		return
 
-	var horizontal_speed: float = Vector2(
-		player.linear_velocity.x,
-		player.linear_velocity.z
-	).length()
+	if player.body_state == Player.BodyState.LYING:
+		return
 
+	var horizontal_velocity: Vector3 = Vector3(
+		player.linear_velocity.x,
+		0.0,
+		player.linear_velocity.z
+	)
+
+	var horizontal_speed: float = horizontal_velocity.length()
 	if horizontal_speed < 0.05:
 		return
 
-	# Скорость по окружности приблизительно равна omega * radius.
-	# Поэтому рост скорости персонажа ускоряет орбиту.
 	var angular_speed: float = minf(
 		horizontal_speed / _current_radius,
 		maximum_orbit_speed
 	)
 
+	# Контроллер уже развёрнут только в переднюю полусферу.
+	# Скалярное произведение определяет: движение вперёд или назад
+	# относительно его направления.
+	var controller_forward: Vector3 = -global_basis.z
+	controller_forward.y = 0.0
+	controller_forward = controller_forward.normalized()
+
+	var movement_direction: Vector3 = horizontal_velocity.normalized()
+	var forward_amount: float = controller_forward.dot(movement_direction)
+
 	var direction_sign: float = 1.0
-	if player.body_state == Player.BodyState.LYING:
-		return
+	if forward_amount < 0.0:
+		direction_sign = -1.0
 
 	if left_orbit_axis != null:
 		left_orbit_axis.rotate_x(-angular_speed * direction_sign * delta)
@@ -171,27 +195,32 @@ func _rotate_orbits(delta: float) -> void:
 		right_orbit_axis.rotate_x(-angular_speed * direction_sign * delta)
 
 
-
-
 func _get_target_radius() -> float:
-	if player.body_state == Player.BodyState.LYING:
-		return standing_radius
-
-	if player.body_state == Player.BodyState.CROUCHING:
-		return crouching_radius
-
 	var horizontal_speed: float = Vector2(
 		player.linear_velocity.x,
 		player.linear_velocity.z
 	).length()
 
 	if horizontal_speed < 0.1:
-		return standing_radius
+		return 0.0
 
-	if Input.is_action_pressed(&"sprint"):
-		return running_radius
+	var mode_multiplier: float = walking_radius_multiplier
 
-	return walking_radius
+	if player.body_state == Player.BodyState.LYING:
+		return 0.0
+	elif player.body_state == Player.BodyState.CROUCHING:
+		mode_multiplier = crouching_radius_multiplier
+	elif Input.is_action_pressed(&"sprint"):
+		mode_multiplier = running_radius_multiplier
+
+	var target_radius: float = (
+		horizontal_speed
+		* radius_per_speed
+		* mode_multiplier
+	)
+
+	return minf(target_radius, maximum_orbit_radius)
+
 
 
 func _get_orbit_speed() -> float:
