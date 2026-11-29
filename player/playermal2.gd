@@ -4,16 +4,9 @@ extends RigidBody3D
 signal jump_started
 signal landed
 
-enum BodyState {
-	STANDING,
-	CROUCHING,
-	LYING
-}
-
 @export_category("References")
 @export var camera: Camera3D
 @export var camera_pivot: Node3D
-@export var visual_root: Node3D
 @export var ground_ray_left: RayCast3D
 @export var ground_ray_right: RayCast3D
 
@@ -21,37 +14,42 @@ enum BodyState {
 @export var walk_speed: float = 4.0
 @export var sprint_speed: float = 7.0
 @export var crouch_speed: float = 2.0
-@export var prone_speed: float = 1.0
 @export var slow_walk_multiplier: float = 0.55
 @export var ground_acceleration: float = 18.0
 @export var air_acceleration: float = 5.0
 @export var jump_impulse: float = 5.0
 @export var jump_support_lock_time: float = 0.25
 
-@export_category("Virtual ground support")
-@export var target_ray_gap: float = 0.35
+@export_category("Virtual Ground Support")
+@export var standing_ray_gap: float = 0.35
+@export var crouching_ray_gap: float = 0.22
+@export var deep_crouch_ray_gap: float = 0.12
 @export var support_stiffness: float = 8.0
 @export var support_damping: float = 7.0
 @export var max_support_correction: float = 4.0
+@export var axis_base: Node3D
 
-@export_category("Body rotation")
+
+@export_category("Body Rotation")
 @export var body_turn_speed: float = 5.0
 @export var camera_dead_zone_degrees: float = 35.0
+
 
 @export_category("Camera")
 @export var mouse_sensitivity: float = 0.0025
 @export var min_pitch_degrees: float = -85.0
 @export var max_pitch_degrees: float = 85.0
 @export var vertical_body_follow_speed: float = 5.0
+@export var vertical_dead_zone_lower_degrees: float = -25.0
+@export var vertical_dead_zone_upper_degrees: float = 25.0
+@export var min_body_pitch_degrees: float = -35.0
+@export var max_body_pitch_degrees: float = 35.0
+@export var camera_pitch_pivot: Node3D # назначить ноду "of"
 
-@export_category("Visual pose")
-@export var body_state_speed: float = 10.0
-@export var crouch_root_offset: float = -0.35
-@export var crouch_root_pitch_degrees: float = -8.0
-@export var lying_root_offset: float = -0.75
-@export var lying_root_pitch_degrees: float = -90.0
 
-var body_state: BodyState = BodyState.STANDING
+# Значение, используемое виртуальной опорой в _integrate_forces().
+var target_ray_gap: float = 0.35
+
 var view_pitch: float = 0.0
 
 var _left_ground_gap: float = 0.0
@@ -59,7 +57,6 @@ var _right_ground_gap: float = 0.0
 var _has_left_ground_hit: bool = false
 var _has_right_ground_hit: bool = false
 var _previously_supported: bool = false
-
 var _jump_requested: bool = false
 var _jump_support_lock: float = 0.0
 var _desired_yaw_rate: float = 0.0
@@ -69,10 +66,12 @@ func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	can_sleep = false
 
-	# Оставляем вращение только вокруг вертикальной оси.
+	# Оставляем физическому телу только вращение вокруг вертикальной оси.
 	axis_lock_angular_x = true
 	axis_lock_angular_z = true
 	axis_lock_angular_y = false
+
+	target_ray_gap = standing_ray_gap
 
 	if ground_ray_left != null:
 		ground_ray_left.add_exception(self)
@@ -82,14 +81,10 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
-	_jump_support_lock = maxf(
-		0.0,
-		_jump_support_lock - delta
-	)
+	_jump_support_lock = maxf(0.0, _jump_support_lock - delta)
 
+	_update_target_ray_gap()
 	_update_ground_ray_data()
-	_update_body_state()
-	_update_visual_pose(delta)
 	_apply_horizontal_movement(delta)
 	_update_body_yaw(delta)
 	_update_camera_pitch(delta)
@@ -97,9 +92,7 @@ func _physics_process(delta: float) -> void:
 
 func _integrate_forces(state: PhysicsDirectBodyState3D) -> void:
 	if _jump_requested and _has_two_ground_hits():
-		state.apply_central_impulse(
-			Vector3.UP * jump_impulse * mass
-		)
+		state.apply_central_impulse(Vector3.UP * jump_impulse * mass)
 		_jump_requested = false
 		_jump_support_lock = jump_support_lock_time
 		_previously_supported = false
@@ -108,21 +101,19 @@ func _integrate_forces(state: PhysicsDirectBodyState3D) -> void:
 
 	_jump_requested = false
 
-	# Управляем поворотом физического тела через его угловую скорость.
+	# Угловую скорость тела задаём здесь, в физическом callback.
 	state.angular_velocity.y = _desired_yaw_rate
 
 	if _jump_support_lock > 0.0:
 		_previously_supported = false
 		return
 
+	# Опора компенсирует гравитацию только при попадании обоих лучей.
 	if not _has_two_ground_hits():
 		_previously_supported = false
 		return
 
-	var measured_gap: float = (
-		_left_ground_gap + _right_ground_gap
-	) * 0.5
-
+	var measured_gap: float = (_left_ground_gap + _right_ground_gap) * 0.5
 	var height_error: float = target_ray_gap - measured_gap
 	var gravity_magnitude: float = -state.total_gravity.dot(Vector3.UP)
 	var vertical_speed: float = state.linear_velocity.dot(Vector3.UP)
@@ -139,29 +130,52 @@ func _integrate_forces(state: PhysicsDirectBodyState3D) -> void:
 	)
 
 	var upward_acceleration: float = gravity_magnitude + correction
-
-	state.apply_central_force(
-		Vector3.UP * upward_acceleration * mass
-	)
+	state.apply_central_force(Vector3.UP * upward_acceleration * mass)
 
 	if not _previously_supported:
 		landed.emit()
 
 	_previously_supported = true
 
+func _update_target_ray_gap() -> void:
+	var axis_base_height := 0.0
+
+	if Input.is_action_pressed(&"crouch"):
+		if Input.is_action_pressed(&"slow_walk"):
+			target_ray_gap = deep_crouch_ray_gap
+			axis_base_height = 0.5
+		else:
+			target_ray_gap = crouching_ray_gap
+			axis_base_height = 0.3
+	else:
+		target_ray_gap = standing_ray_gap
+		axis_base_height = 0.0
+
+	if axis_base != null:
+		var axis_position := axis_base.position
+		axis_position.y = axis_base_height
+		axis_base.position = axis_position
+
 
 func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed(&"ui_cancel"):
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+		return
+
+	if event is InputEventMouseButton:
+		var mouse_event := event as InputEventMouseButton
+		if mouse_event.pressed and Input.mouse_mode == Input.MOUSE_MODE_VISIBLE:
+			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+			return
+
 	if event is InputEventMouseMotion:
-		var mouse_motion: InputEventMouseMotion = (
-			event as InputEventMouseMotion
-		)
-		_rotate_camera_by_mouse(mouse_motion.relative)
+		if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+			_rotate_camera_by_mouse(
+				(event as InputEventMouseMotion).relative
+			)
 
 	if event.is_action_pressed(&"jump"):
 		_jump_requested = true
-
-	if event.is_action_pressed(&"ui_cancel"):
-		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
 
 func _update_ground_ray_data() -> void:
@@ -209,6 +223,7 @@ func _apply_horizontal_movement(delta: float) -> void:
 
 	camera_forward.y = 0.0
 	camera_right.y = 0.0
+
 	camera_forward = camera_forward.normalized()
 	camera_right = camera_right.normalized()
 
@@ -226,11 +241,7 @@ func _apply_horizontal_movement(delta: float) -> void:
 		target_speed *= slow_walk_multiplier
 
 	var target_velocity: Vector3 = move_direction * target_speed
-	var current_velocity: Vector3 = Vector3(
-		linear_velocity.x,
-		0.0,
-		linear_velocity.z
-	)
+	var current_velocity := Vector3(linear_velocity.x, 0.0, linear_velocity.z)
 
 	var acceleration: float = ground_acceleration
 	if not _has_two_ground_hits():
@@ -246,67 +257,14 @@ func _apply_horizontal_movement(delta: float) -> void:
 
 
 func _get_move_speed() -> float:
-	match body_state:
-		BodyState.CROUCHING:
-			return crouch_speed
-		BodyState.LYING:
-			return prone_speed
-		BodyState.STANDING:
-			if Input.is_action_pressed(&"sprint"):
-				return sprint_speed
-			return walk_speed
+	# Присед имеет приоритет над бегом, если действия зажаты одновременно.
+	if Input.is_action_pressed(&"crouch"):
+		return crouch_speed
+
+	if Input.is_action_pressed(&"sprint"):
+		return sprint_speed
 
 	return walk_speed
-
-
-func _update_body_state() -> void:
-	if Input.is_action_just_pressed(&"prone"):
-		if body_state == BodyState.LYING:
-			body_state = BodyState.STANDING
-		else:
-			body_state = BodyState.LYING
-		return
-
-	if body_state == BodyState.LYING:
-		return
-
-	if Input.is_action_pressed(&"crouch"):
-		body_state = BodyState.CROUCHING
-	else:
-		body_state = BodyState.STANDING
-
-
-func _update_visual_pose(delta: float) -> void:
-	if visual_root == null:
-		return
-
-	var target_y: float = -1.0
-	var target_pitch: float = 0.0
-
-	match body_state:
-		BodyState.STANDING:
-			target_y = -1.0
-			target_pitch = 0.0
-		BodyState.CROUCHING:
-			target_y = crouch_root_offset
-			target_pitch = deg_to_rad(crouch_root_pitch_degrees)
-		BodyState.LYING:
-			target_y = lying_root_offset
-			target_pitch = deg_to_rad(lying_root_pitch_degrees)
-
-	var weight: float = 1.0 - exp(-body_state_speed * delta)
-
-	visual_root.position.y = lerpf(
-		visual_root.position.y,
-		target_y,
-		weight
-	)
-
-	visual_root.rotation.x = lerp_angle(
-		visual_root.rotation.x,
-		target_pitch,
-		weight
-	)
 
 
 func _update_body_yaw(delta: float) -> void:
@@ -314,13 +272,9 @@ func _update_body_yaw(delta: float) -> void:
 		_desired_yaw_rate = 0.0
 		return
 
-	var camera_offset: float = wrapf(
-		camera_pivot.rotation.y,
-		-PI,
-		PI
-	)
-
+	var camera_offset: float = wrapf(camera_pivot.rotation.y, -PI, PI)
 	var dead_zone: float = deg_to_rad(camera_dead_zone_degrees)
+
 	if _has_movement_input():
 		dead_zone = 0.0
 
@@ -338,55 +292,49 @@ func _update_body_yaw(delta: float) -> void:
 		body_turn_speed
 	)
 
+	# Компенсируем поворот тела на pivot, чтобы направление камеры
+	# относительно взгляда игрока не изменилось при доворачивании.
 	camera_pivot.rotation.y -= _desired_yaw_rate * delta
-	camera_pivot.rotation.y = wrapf(
-		camera_pivot.rotation.y,
-		-PI,
-		PI
-	)
-
+	camera_pivot.rotation.y = wrapf(camera_pivot.rotation.y, -PI, PI)
 
 func _update_camera_pitch(delta: float) -> void:
-	if camera_pivot == null:
+	if camera_pivot == null or camera_pitch_pivot == null:
 		return
 
-	var lower_dead_zone: float = deg_to_rad(-25.0)
-	var upper_dead_zone: float = deg_to_rad(25.0)
-
-	if body_state == BodyState.LYING:
-		lower_dead_zone = deg_to_rad(-10.0)
-		upper_dead_zone = deg_to_rad(45.0)
-
-	var target_body_pitch: float = 0.0
+	var lower_dead_zone := deg_to_rad(vertical_dead_zone_lower_degrees)
+	var upper_dead_zone := deg_to_rad(vertical_dead_zone_upper_degrees)
+	var pivot_target_pitch := 0.0
 
 	if view_pitch < lower_dead_zone:
-		target_body_pitch = view_pitch - lower_dead_zone
+		pivot_target_pitch = view_pitch - lower_dead_zone
 	elif view_pitch > upper_dead_zone:
-		target_body_pitch = view_pitch - upper_dead_zone
+		pivot_target_pitch = view_pitch - upper_dead_zone
 
-	target_body_pitch = clampf(
-		target_body_pitch,
-		deg_to_rad(-35.0),
-		deg_to_rad(35.0)
+	pivot_target_pitch = clampf(
+		pivot_target_pitch,
+		deg_to_rad(min_body_pitch_degrees),
+		deg_to_rad(max_body_pitch_degrees)
 	)
 
-	camera_pivot.rotation.x = move_toward(
+	var blend := 1.0 - exp(-vertical_body_follow_speed * delta)
+	camera_pivot.rotation.x = lerp_angle(
 		camera_pivot.rotation.x,
-		target_body_pitch,
-		vertical_body_follow_speed * delta
+		pivot_target_pitch,
+		blend
 	)
+
+	# Наклон на обоих узлах в сумме соответствует view_pitch.
+	camera_pitch_pivot.rotation.x = view_pitch - camera_pivot.rotation.x
+
 
 
 func _rotate_camera_by_mouse(relative: Vector2) -> void:
 	if camera_pivot == null:
 		return
 
-	if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
-		return
-
 	camera_pivot.rotation.y -= relative.x * mouse_sensitivity
-	view_pitch -= relative.y * mouse_sensitivity
 
+	view_pitch -= relative.y * mouse_sensitivity
 	view_pitch = clampf(
 		view_pitch,
 		deg_to_rad(min_pitch_degrees),
@@ -401,5 +349,4 @@ func _has_movement_input() -> bool:
 		&"move_forward",
 		&"move_backward"
 	)
-
 	return input_vector.length_squared() > 0.0

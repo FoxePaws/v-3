@@ -2,11 +2,16 @@
 
 [ext_resource type="Script" uid="uid://0ar1sq3m14jy" path="res://player/playermal2.gd" id="1_rj8ox"]
 [ext_resource type="Script" uid="uid://d3ecy8tsdcx1v" path="res://player/hand_interaction_controller.gd" id="2_aycrr"]
+[ext_resource type="AudioStream" uid="uid://r2rj4cwyi0jl" path="res://Audio/Walk/walk_barefoot_1.ogg" id="3_cc2ri"]
 [ext_resource type="ArrayMesh" uid="uid://cxj83hmkyuiwh" path="res://player/body.res" id="3_kp04j"]
 [ext_resource type="ArrayMesh" uid="uid://cugjrmau6bwhm" path="res://player/head.res" id="4_cc2ri"]
+[ext_resource type="AudioStream" uid="uid://4jh2w0iqhq8q" path="res://Audio/Walk/walk_barefoot_2.ogg" id="4_v0wxy"]
+[ext_resource type="AudioStream" uid="uid://koayd4exdmws" path="res://Audio/Walk/walk_barefoot_3.ogg" id="5_abymu"]
 [ext_resource type="ArrayMesh" uid="uid://dewfkpp45m4k7" path="res://player/bra.res" id="5_v0wxy"]
 [ext_resource type="ArrayMesh" uid="uid://cm2u22okqha38" path="res://player/ears.tres" id="6_abymu"]
+[ext_resource type="AudioStream" uid="uid://cni64ntx4f2j5" path="res://Audio/Walk/walk_barefoot_4.ogg" id="6_eb7dy"]
 [ext_resource type="ArrayMesh" uid="uid://cuq5wbsrn4d0g" path="res://player/hair.res" id="7_eb7dy"]
+[ext_resource type="AudioStream" uid="uid://d2isytfphggfx" path="res://Audio/Walk/walk_barefoot_5.ogg" id="7_xb0rv"]
 [ext_resource type="ArrayMesh" uid="uid://bxxerjt638s4p" path="res://player/panties.res" id="8_xb0rv"]
 [ext_resource type="ArrayMesh" uid="uid://du3ilxt73er43" path="res://player/sweater.res" id="9_5wrcp"]
 [ext_resource type="ArrayMesh" uid="uid://ivm66hrecgeu" path="res://player/tail.res" id="10_ysi47"]
@@ -31,14 +36,19 @@
 radius = 0.01
 height = 1.0
 
+[sub_resource type="PrismMesh" id="PrismMesh_rj8ox"]
+
 [sub_resource type="SphereMesh" id="SphereMesh_onkwe"]
 radius = 0.1
 height = 0.2
 
-[sub_resource type="PrismMesh" id="PrismMesh_rj8ox"]
-
-[sub_resource type="SphereShape3D" id="SphereShape3D_nb5cy"]
-radius = 0.25
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_aycrr"]
+streams_count = 5
+stream_0/stream = ExtResource("3_cc2ri")
+stream_1/stream = ExtResource("4_v0wxy")
+stream_2/stream = ExtResource("5_abymu")
+stream_3/stream = ExtResource("6_eb7dy")
+stream_4/stream = ExtResource("7_xb0rv")
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_5i8rw"]
 radius = 0.23388672
@@ -905,35 +915,39 @@ ring_segments = 4
 rings = 8
 ring_segments = 4
 
-[node name="Playermal" type="RigidBody3D" unique_id=682005100 node_paths=PackedStringArray("camera", "camera_pivot", "visual_root", "ground_ray_left", "ground_ray_right")]
+[node name="Playermal" type="RigidBody3D" unique_id=682005100 node_paths=PackedStringArray("camera", "camera_pivot", "ground_ray_left", "ground_ray_right", "axis_base", "camera_pitch_pivot")]
 collision_layer = 2
 script = ExtResource("1_rj8ox")
 camera = NodePath("Root/CameraPivot/of/Camera3D")
 camera_pivot = NodePath("Root/CameraPivot")
-visual_root = NodePath("Root")
 ground_ray_left = NodePath("procedural_leg/LeftRay")
 ground_ray_right = NodePath("procedural_leg/RightRay")
-target_ray_gap = 1.4
+standing_ray_gap = 1.4
+crouching_ray_gap = 1.1
+deep_crouch_ray_gap = 0.9
 support_stiffness = 50.0
 support_damping = 9.0
 max_support_correction = 100.0
-crouch_root_offset = -1.35
-lying_root_offset = -1.75
+axis_base = NodePath("procedural_leg/AxisBase")
+body_turn_speed = 20.0
+vertical_body_follow_speed = 10.0
+camera_pitch_pivot = NodePath("Root/CameraPivot/of")
 
-[node name="procedural_leg" type="Node3D" parent="." unique_id=1878109639 node_paths=PackedStringArray("player", "left_orbit_axis", "left_orbit_marker", "left_ground_ray", "left_ik_target", "right_orbit_axis", "right_orbit_marker", "right_ground_ray", "right_ik_target")]
+[node name="procedural_leg" type="Node3D" parent="." unique_id=1878109639 node_paths=PackedStringArray("player", "left_orbit_axis", "left_orbit_marker", "left_ground_ray", "left_ik_target", "right_orbit_axis", "right_orbit_marker", "right_ground_ray", "right_ik_target", "step_audio")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.045, 0)
 script = ExtResource("28_pp5kq")
 player = NodePath("..")
-left_orbit_axis = NodePath("LeftAxis")
-left_orbit_marker = NodePath("LeftAxis/LeftTarget")
+left_orbit_axis = NodePath("AxisBase/LeftAxis")
+left_orbit_marker = NodePath("AxisBase/LeftAxis/LeftTarget")
 left_ground_ray = NodePath("LeftRay")
 left_ik_target = NodePath("LeftIK")
-right_orbit_axis = NodePath("RightAxis")
-right_orbit_marker = NodePath("RightAxis/RightTarget")
+right_orbit_axis = NodePath("AxisBase/RightAxis")
+right_orbit_marker = NodePath("AxisBase/RightAxis/RightTarget")
 right_ground_ray = NodePath("RightRay")
 right_ik_target = NodePath("RightIK")
-crouching_radius_multiplier = 1.2
+crouching_radius_multiplier = 1.5
 running_radius_multiplier = 1.0
+step_audio = NodePath("AudioStreamPlayer3D")
 
 [node name="RightRay" type="RayCast3D" parent="procedural_leg" unique_id=1255277290]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, -0.1, 0)
@@ -942,6 +956,7 @@ hit_from_inside = true
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="procedural_leg/RightRay" unique_id=744272369]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.48786238, 0)
+visible = false
 mesh = SubResource("CapsuleMesh_onkwe")
 
 [node name="LeftRay" type="RayCast3D" parent="procedural_leg" unique_id=533436585]
@@ -951,23 +966,8 @@ hit_from_inside = true
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="procedural_leg/LeftRay" unique_id=1671538098]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.48786238, 0)
+visible = false
 mesh = SubResource("CapsuleMesh_onkwe")
-
-[node name="RightAxis" type="Node3D" parent="procedural_leg" unique_id=2032470087]
-transform = Transform3D(1, 0, 0, 0, -0.999907, 0.013636492, 0, -0.013636492, -0.999907, 0.12, -1, 0)
-
-[node name="RightTarget" type="Marker3D" parent="procedural_leg/RightAxis" unique_id=1780443340]
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="procedural_leg/RightAxis/RightTarget" unique_id=1579240344]
-mesh = SubResource("SphereMesh_onkwe")
-
-[node name="LeftAxis" type="Node3D" parent="procedural_leg" unique_id=105293449]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.12, -1, 0)
-
-[node name="LeftTarget" type="Marker3D" parent="procedural_leg/LeftAxis" unique_id=1282505549]
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="procedural_leg/LeftAxis/LeftTarget" unique_id=1063367643]
-mesh = SubResource("SphereMesh_onkwe")
 
 [node name="RightIK" type="Marker3D" parent="procedural_leg" unique_id=880608962]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, -1, 0)
@@ -983,15 +983,31 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, -1, 0)
 transform = Transform3D(0.1454212, 0, 0, 0, 0.16832596, 0, 0, 0, 0.2733364, 0, 0, 0)
 mesh = SubResource("PrismMesh_rj8ox")
 
+[node name="AxisBase" type="Node3D" parent="procedural_leg" unique_id=1034107608]
+
+[node name="RightAxis" type="Node3D" parent="procedural_leg/AxisBase" unique_id=2032470087]
+transform = Transform3D(1, 0, 0, 0, -0.999907, 0.013636492, 0, -0.013636492, -0.999907, 0.12, -1, 0)
+
+[node name="RightTarget" type="Marker3D" parent="procedural_leg/AxisBase/RightAxis" unique_id=1780443340]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="procedural_leg/AxisBase/RightAxis/RightTarget" unique_id=1579240344]
+mesh = SubResource("SphereMesh_onkwe")
+
+[node name="LeftAxis" type="Node3D" parent="procedural_leg/AxisBase" unique_id=105293449]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.12, -1, 0)
+
+[node name="LeftTarget" type="Marker3D" parent="procedural_leg/AxisBase/LeftAxis" unique_id=1282505549]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="procedural_leg/AxisBase/LeftAxis/LeftTarget" unique_id=1063367643]
+mesh = SubResource("SphereMesh_onkwe")
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="procedural_leg" unique_id=437121828]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.0465662, 0)
+stream = SubResource("AudioStreamRandomizer_aycrr")
+volume_db = 12.53
+
 [node name="HandInteractionController" type="Node3D" parent="." unique_id=1599996718]
 script = ExtResource("2_aycrr")
-
-[node name="CeilingCheck" type="ShapeCast3D" parent="." unique_id=648986264]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.62606645, -0.05916819)
-shape = SubResource("SphereShape3D_nb5cy")
-target_position = Vector3(0, 1.2, 0)
-max_results = 8
-collision_mask = 8
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=192586031]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.28896475, -0.05997765)
@@ -999,6 +1015,15 @@ shape = SubResource("CapsuleShape3D_5i8rw")
 
 [node name="Root" type="Node3D" parent="." unique_id=502840630]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+
+[node name="ppvo" type="Node3D" parent="Root" unique_id=433856093]
+transform = Transform3D(1, 0, 0, 0, 1, -8.940701e-08, 0, 8.940701e-08, 1, 0, 1.307241, -0.030234545)
+
+[node name="SpringArm3D" type="SpringArm3D" parent="Root/ppvo" unique_id=221275073]
+transform = Transform3D(0.7588565, 6.478453e-14, 0.651258, -6.3948846e-14, 1, -2.1316282e-14, -0.651258, -2.1316282e-14, 0.7588564, 0.3, 0.054065526, 0.29914588)
+
+[node name="Camera3p" type="Camera3D" parent="Root/ppvo/SpringArm3D" unique_id=1263306561]
+transform = Transform3D(0.7584427, -6.483238e-14, -0.65173966, 6.483242e-14, 1, -2.4029098e-14, 0.65173966, -2.4029173e-14, 0.75844276, -7.4505806e-08, -5.9604645e-08, 0.7570792)
 
 [node name="Mal" type="Node3D" parent="Root" unique_id=591465676]
 
@@ -2251,7 +2276,7 @@ use_secondary_rotation = false
 [node name="spineIK" type="TwoBoneIK3D" parent="Root/Mal/Armature/Skeleton3D" unique_id=350266870]
 setting_count = 1
 settings/0/target_node = NodePath("../../../../CameraPivot/of")
-settings/0/pole_node = NodePath("../../../../CameraPivot/of/Marker3D")
+settings/0/pole_node = NodePath("../../../../CameraPivot/Marker3D")
 settings/0/root_bone_name = "Chest"
 settings/0/root_bone = 15
 settings/0/middle_bone_name = "Neck"
@@ -2384,7 +2409,7 @@ settings/1/enable_all_child_collisions = true
 settings/1/exclude_collision_count = 0
 
 [node name="SpringBoneCollisionCapsule3D" type="SpringBoneCollisionCapsule3D" parent="Root/Mal/Armature/Skeleton3D/Chest bounse" unique_id=1864414829]
-transform = Transform3D(0.9999998, 1.17346644e-07, 2.9802322e-08, 2.6077032e-08, -0.9999999, 1.4901161e-07, 1.6763806e-08, -8.940697e-08, -1, 0.3, 0.8850001, -0.010000026)
+transform = Transform3D(0.9999998, 6.891787e-08, -5.5879354e-09, 2.7008355e-08, -0.99999994, 2.3841858e-07, -3.7252903e-09, -1.1920929e-07, -1, 0.29999998, 0.8850001, -0.010000087)
 bone_name = "Hand.R"
 bone = 88
 position_offset = Vector3(0, 0.115, 0.01)
@@ -2479,12 +2504,12 @@ settings/1/enable_all_child_collisions = true
 settings/1/exclude_collision_count = 0
 
 [node name="BoneAttachment3D" type="BoneAttachment3D" parent="Root/Mal/Armature/Skeleton3D" unique_id=1379149488]
-transform = Transform3D(-1, 1.0658141e-14, -8.742279e-08, 4.721565e-08, 0.8416111, -0.54008394, 7.3576e-08, -0.54008394, -0.84161115, -5.967449e-16, 1.5855108, -7.450581e-09)
+transform = Transform3D(-1, -2.1827873e-11, -8.754432e-08, -1.4551915e-11, 0.9999999, 8.940697e-08, 8.7486114e-08, 1.6391277e-07, -0.99999994, 5.4035942e-12, 1.5855108, -1.21071935e-08)
 bone_name = "Head"
 bone_idx = 25
 
 [node name="BoneAttachment3D3" type="BoneAttachment3D" parent="Root/Mal/Armature/Skeleton3D" unique_id=391792192]
-transform = Transform3D(-1, 2.7805722e-09, -1.4700912e-07, -1.1906283e-08, 0.9950065, 0.09980992, 1.4655257e-07, 0.09980992, -0.9950065, -9.571823e-10, 1.2300498, -0.012514896)
+transform = Transform3D(-0.9999999, 2.7759288e-09, 0.00048324745, 4.8235648e-05, 0.9950065, 0.099809885, -0.00048083407, 0.0998099, -0.9950064, -9.571823e-10, 1.2300498, -0.012514896)
 bone_name = "Chest"
 bone_idx = 15
 
@@ -2539,11 +2564,14 @@ mesh = SubResource("CapsuleMesh_nb5cy")
 [node name="CameraPivot" type="Node3D" parent="Root" unique_id=1858352272]
 transform = Transform3D(1, 0, 0, 0, 0.9999999, 0, 0, 0, 0.9999999, 0, 1.225, 0)
 
+[node name="Marker3D" type="Marker3D" parent="Root/CameraPivot" unique_id=1003879680]
+transform = Transform3D(1, 0, 0, 0, 0.99999946, -8.940696e-08, 0, 8.940696e-08, 0.9999993, 0, 0.23468217, 0.21241839)
+
 [node name="of" type="Marker3D" parent="Root/CameraPivot" unique_id=1185480901]
 transform = Transform3D(1, 0, 0, 0, 0.99999946, -8.940697e-08, 0, 8.940697e-08, 0.9999993, 0, 0.36051092, -6.5945924e-09)
 
 [node name="Camera3D" type="Camera3D" parent="Root/CameraPivot/of" unique_id=361342548]
-transform = Transform3D(1, 0, 0, 0, 0.84161156, 0.54008466, 0, -0.54008454, 0.8416117, 0, 0.090501726, -0.030234538)
+transform = Transform3D(1, 0, 0, 0, 1.0000006, 0, 0, 0, 1.0000008, 0, 0.090501726, -0.030234538)
 cull_mask = 1048565
 current = true
 fov = 80.0
@@ -2561,17 +2589,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3, -0.16100001, -0.0386493
 shape = SubResource("SphereShape3D_vvqjq")
 target_position = Vector3(0, 0, -0.5)
 
-[node name="ppvo" type="Node3D" parent="Root/CameraPivot/of/Camera3D" unique_id=433856093]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.36877167, 0)
-
-[node name="SpringArm3D" type="SpringArm3D" parent="Root/CameraPivot/of/Camera3D" unique_id=221275073]
-transform = Transform3D(0.7588565, 6.478453e-14, 0.651258, -6.478453e-14, 1, -2.398798e-14, -0.651258, -2.3988e-14, 0.7588564, 0.3, -0.31470615, 0.29914588)
-
-[node name="Camera3p" type="Camera3D" parent="Root/CameraPivot/of/Camera3D/SpringArm3D" unique_id=1263306561]
-transform = Transform3D(0.7584427, -6.483238e-14, -0.65173966, 6.483242e-14, 1, -2.4029098e-14, 0.65173966, -2.4029173e-14, 0.75844276, -7.4505806e-08, -5.9604645e-08, 0.7570792)
-
-[node name="Marker3D" type="Marker3D" parent="Root/CameraPivot/of" unique_id=1003879680]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.12582883, 0.21241856)
+[node name="AudioListener3D" type="AudioListener3D" parent="Root/CameraPivot/of/Camera3D" unique_id=848171290]
+transform = Transform3D(1, 0, 0, 0, 1, 8.940701e-08, 0, -8.940701e-08, 1, 0, -0.007610023, 0.03023451)
+current = true
 
 [node name="look2" type="Marker3D" parent="Root/CameraPivot" unique_id=1967223112]
 transform = Transform3D(1, -2.7939677e-09, -2.9802322e-08, 9.313226e-10, 1, 9.313227e-09, -8.67362e-19, 6.058454e-28, 1.0000004, 3.998235e-08, 0.47476733, -1.3860949)
