@@ -918,24 +918,35 @@ ring_segments = 4
 rings = 8
 ring_segments = 4
 
-[node name="Playermal" type="RigidBody3D" unique_id=682005100 node_paths=PackedStringArray("camera", "camera_pivot", "ground_ray_left", "ground_ray_right", "axis_base", "camera_pitch_pivot")]
+[node name="Playermal" type="RigidBody3D" unique_id=682005100 node_paths=PackedStringArray("camera", "camera_3p", "camera_pivot", "camera_pitch_pivot", "ground_ray_left", "ground_ray_right", "axis_base", "stats", "equipment", "inventory_ui", "hud", "right_hand", "left_hand", "hand_interaction_controller")]
 collision_layer = 2
 physics_material_override = SubResource("PhysicsMaterial_hhkwr")
 script = ExtResource("1_rj8ox")
 camera = NodePath("Root/CameraPivot/of/Camera3D")
+camera_3p = NodePath("Root/ppvo/SpringArm3D/Camera3p")
 camera_pivot = NodePath("Root/CameraPivot")
+camera_pitch_pivot = NodePath("Root/CameraPivot/of")
 ground_ray_left = NodePath("procedural_leg/LeftRay")
 ground_ray_right = NodePath("procedural_leg/RightRay")
+axis_base = NodePath("procedural_leg/AxisBase")
+stats = NodePath("PlayerStats")
+equipment = NodePath("EquipmentComponent")
+inventory_ui = NodePath("InventoryUI")
+hud = NodePath("HUD")
+right_hand = NodePath("Root/R_Hand_Base/RightHand")
+left_hand = NodePath("Root/L_Hand_Base/LeftHand")
+hand_interaction_controller = NodePath("HandInteractionController")
+walk_speed = 2.0
+sprint_speed = 4.0
+air_acceleration = 1.0
 standing_ray_gap = 1.4
 crouching_ray_gap = 1.1
 deep_crouch_ray_gap = 0.9
 support_stiffness = 50.0
 support_damping = 9.0
 max_support_correction = 100.0
-axis_base = NodePath("procedural_leg/AxisBase")
 body_turn_speed = 100.0
 vertical_body_follow_speed = 10.0
-camera_pitch_pivot = NodePath("Root/CameraPivot/of")
 
 [node name="procedural_leg" type="Node3D" parent="." unique_id=1878109639 node_paths=PackedStringArray("player", "left_orbit_axis", "left_orbit_marker", "left_ground_ray", "left_ik_target", "right_orbit_axis", "right_orbit_marker", "right_ground_ray", "right_ik_target", "step_audio")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.045, 0)
@@ -2603,15 +2614,11 @@ transform = Transform3D(1, -2.7939677e-09, -2.9802322e-08, 9.313226e-10, 1, 9.31
 [node name="R_Hand_Base" type="Node3D" parent="Root" unique_id=1064121089]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 1, 0)
 
-[node name="RightHand" type="Node3D" parent="Root/R_Hand_Base" unique_id=1587001782 node_paths=PackedStringArray("held_item_point", "heavy_support_point", "hand_collision_cast")]
+[node name="RightHand" type="Node3D" parent="Root/R_Hand_Base" unique_id=1587001782 node_paths=PackedStringArray("held_item_point", "hand_collision_cast")]
 script = ExtResource("13_282l3")
-position_spring_strength = 67.0
-position_spring_damping = 12.0
 held_item_point = NodePath("HeldItemPoint")
-heavy_support_point = NodePath("HeldItemPoint")
 hand_collision_cast = NodePath("../../CameraPivot/of/Camera3D/RHandCollisionCast")
 camera_vertical_offset = -0.2
-collision_margin = 0.1
 
 [node name="tar r" type="Marker3D" parent="Root/R_Hand_Base/RightHand" unique_id=2058722599]
 transform = Transform3D(1, 0, 0, 0, -1, 8.742278e-08, 0, -8.742278e-08, -1, 0, 0, 0)
@@ -2634,14 +2641,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.030000001, -0.12486749, 0)
 [node name="L_Hand_Base" type="Node3D" parent="Root" unique_id=913706610]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3, 1, 0)
 
-[node name="LeftHand" type="Node3D" parent="Root/L_Hand_Base" unique_id=530273215 node_paths=PackedStringArray("held_item_point", "heavy_support_point", "hand_collision_cast")]
+[node name="LeftHand" type="Node3D" parent="Root/L_Hand_Base" unique_id=530273215 node_paths=PackedStringArray("held_item_point", "hand_collision_cast")]
 script = ExtResource("13_282l3")
-is_right_hand = false
 held_item_point = NodePath("HeldItemPoint")
-heavy_support_point = NodePath("HeldItemPoint")
 hand_collision_cast = NodePath("../../CameraPivot/of/Camera3D/LHandCollisionCast")
 camera_vertical_offset = -0.2
-collision_margin = 0.1
 
 [node name="tar l" type="Marker3D" parent="Root/L_Hand_Base/LeftHand" unique_id=876333734]
 transform = Transform3D(1, 0, 0, 0, -1, -8.742278e-08, 0, 8.742278e-08, -1, 0, 0, 0)
