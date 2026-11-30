@@ -27,6 +27,8 @@ display_name = "Sweater"
 description = "Sweater"
 icon = ExtResource("2_idl6u")
 item_size = 5.0
+item_collision_layer = 10
+item_collision_mask = 3
 primary_grip_point = NodePath("PrimaryGripPoint")
 secondary_grip_point = NodePath("SecondaryGripPoint")
 

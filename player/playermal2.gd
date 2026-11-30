@@ -297,8 +297,9 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 
 	if event is InputEventMouseButton:
-		_handle_hand_mouse_button(event as InputEventMouseButton)
-		return
+		if _handle_hand_mouse_button(event as InputEventMouseButton):
+			return
+
 
 	if event is InputEventMouseMotion:
 		_handle_mouse_motion(event as InputEventMouseMotion)
@@ -337,8 +338,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 		get_viewport().set_input_as_handled()
 
-
-func _handle_hand_mouse_button(event: InputEventMouseButton) -> void:
+func _handle_hand_mouse_button(event: InputEventMouseButton) -> bool:
 	if event.button_index == MOUSE_BUTTON_MIDDLE:
 		if active_hand != null:
 			hand_rotation_mode = event.pressed
@@ -353,17 +353,22 @@ func _handle_hand_mouse_button(event: InputEventMouseButton) -> void:
 				active_hand.set_move_mode(true)
 
 		get_viewport().set_input_as_handled()
-		return
+		return true
 
 	if active_hand == null or not event.pressed:
-		return
+		return false
 
 	if event.button_index == MOUSE_BUTTON_WHEEL_UP:
 		active_hand.adjust_distance(1.0)
 		get_viewport().set_input_as_handled()
-	elif event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
+		return true
+
+	if event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
 		active_hand.adjust_distance(-1.0)
 		get_viewport().set_input_as_handled()
+		return true
+
+	return false
 
 
 func _handle_mouse_motion(event: InputEventMouseMotion) -> void:

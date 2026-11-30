@@ -15,11 +15,15 @@ height = 0.2
 lightmap_size_hint = Vector2i(2, 3)
 size = Vector2(0.1, 0.2)
 
-[node name="Sponge" type="RigidBody3D" unique_id=1831414451]
+[node name="Sponge" type="RigidBody3D" unique_id=1831414451 node_paths=PackedStringArray("primary_grip_point", "secondary_grip_point")]
 script = ExtResource("1_ehej3")
 item_id = &"Sponge"
 display_name = "Sponge"
 description = "Sponge"
+item_collision_layer = 10
+item_collision_mask = 3
+primary_grip_point = NodePath("PrimaryGripPoint")
+secondary_grip_point = NodePath("SecondaryGripPoint")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1875837778]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)

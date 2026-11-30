@@ -59,6 +59,8 @@ collision_layer = 8
 script = ExtResource("1_xtrcq")
 item_id = &"leuka2_s.gd"
 display_name = "leuka2_s.gd"
+item_collision_layer = 10
+item_collision_mask = 3
 
 [node name="WaterParticles" type="GPUParticles3D" parent="." unique_id=1796128042]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4607519, 0.008021355)

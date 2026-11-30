@@ -2,7 +2,33 @@
 
 [ext_resource type="Script" uid="uid://d2dpbmsjud5kb" path="res://item_spawner.gd" id="1_ctm2s"]
 
-[sub_resource type="PrismMesh" id="PrismMesh_nb5cy"]
+[sub_resource type="Gradient" id="Gradient_ctm2s"]
+colors = PackedColorArray(1, 1, 1, 0.6117647, 0.68, 0.68, 0.68, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_1v5rv"]
+gradient = SubResource("Gradient_ctm2s")
+width = 8
+height = 8
+fill_from = Vector2(0, 0.508547)
+fill_to = Vector2(0, 0)
+repeat = 2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7ihmi"]
+transparency = 1
+cull_mode = 2
+shading_mode = 0
+specular_mode = 2
+disable_specular_occlusion = true
+albedo_color = Color(0.6047786, 0.21234342, 0.42202622, 1)
+albedo_texture = SubResource("GradientTexture2D_1v5rv")
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_546lt"]
+material = SubResource("StandardMaterial3D_7ihmi")
+height = 0.5
+radial_segments = 16
+rings = 2
+cap_top = false
+cap_bottom = false
 
 [node name="ItemSpawner" type="Node3D" unique_id=1743032417 node_paths=PackedStringArray("spawn_parent")]
 script = ExtResource("1_ctm2s")
@@ -11,5 +37,5 @@ spawn_parent = NodePath(".")
 [node name="SpawnPoint" type="Marker3D" parent="." unique_id=1716514524]
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=772369943]
-transform = Transform3D(0.28046304, 0, 0, 0, 1, 0, 0, 0, 0.39826137, 0, 0.53271484, 0)
-mesh = SubResource("PrismMesh_nb5cy")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.23257244, 0)
+mesh = SubResource("CylinderMesh_546lt")

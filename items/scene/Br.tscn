@@ -25,6 +25,8 @@ script = ExtResource("1_plumn")
 item_id = &"Bra"
 display_name = "Bra"
 description = "Bra"
+item_collision_layer = 10
+item_collision_mask = 3
 primary_grip_point = NodePath("PrimaryGripPoint")
 secondary_grip_point = NodePath("SecondaryGripPoint")
 

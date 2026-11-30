@@ -18,6 +18,8 @@ script = ExtResource("1_ovdhr")
 item_id = &"Pansu"
 display_name = "Pansu"
 description = "Pansu"
+item_collision_layer = 10
+item_collision_mask = 3
 primary_grip_point = NodePath("PrimaryGripPoint")
 secondary_grip_point = NodePath("SecondaryGripPoint")
 

@@ -252,39 +252,36 @@ func _update_foot(
 	if has_ground:
 		contact_world = ground_ray.get_collision_point()
 
-		# IK-цель не опускается под поверхность, найденную лучом.
-		target_world.y = maxf(
-			target_world.y,
-			contact_world.y + foot_surface_offset
-		)
+	var was_at_limit: bool
+	if foot_index == 0:
+		was_at_limit = _left_was_at_ground
+	else:
+		was_at_limit = _right_was_at_ground
 
 	var weight := 1.0 - exp(-12.0 * delta)
-	var smoothed_world := ik_target.global_position.lerp(
-		target_world,
-		weight
-	)
 
-	# Вертикальное ограничение применяем после сглаживания,
-	# чтобы цель не провалилась под поверхность.
+	# Сначала рассчитываем, куда IK-цель переместилась бы без ограничения.
+	var next_world := ik_target.global_position.lerp(target_world, weight)
+	var at_ground_limit := false
+
 	if has_ground:
-		smoothed_world.y = maxf(
-			smoothed_world.y,
-			contact_world.y + foot_surface_offset
-		)
+		var ground_limit_y := contact_world.y + foot_surface_offset
 
-	ik_target.global_position = smoothed_world
+		# Если движение цели уводит её под поверхность, нога упирается в ограничение.
+		at_ground_limit = next_world.y <= ground_limit_y
+		next_world.y = maxf(next_world.y, ground_limit_y)
 
-	var was_grounded := false
+	ik_target.global_position = next_world
 
 	if foot_index == 0:
-		was_grounded = _left_was_at_ground
-		_left_was_at_ground = has_ground
+		_left_was_at_ground = at_ground_limit
 	else:
-		was_grounded = _right_was_at_ground
-		_right_was_at_ground = has_ground
+		_right_was_at_ground = at_ground_limit
 
-	if has_ground and not was_grounded:
+	# Звук — только при первом попадании в ограничение, не каждый кадр.
+	if at_ground_limit and not was_at_limit:
 		_emit_step(foot_index, contact_world)
+
 
 
 func _configure_ray(ray: RayCast3D) -> void:
