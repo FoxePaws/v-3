@@ -20,6 +20,8 @@ signal landed
 @export var jump_impulse: float = 5.0
 @export var jump_support_lock_time: float = 0.25
 
+
+
 @export_category("Virtual Ground Support")
 @export var standing_ray_gap: float = 0.35
 @export var crouching_ray_gap: float = 0.22
@@ -47,6 +49,9 @@ signal landed
 @export var camera_pitch_pivot: Node3D # назначить ноду "of"
 
 
+
+
+
 # Значение, используемое виртуальной опорой в _integrate_forces().
 var target_ray_gap: float = 0.35
 
@@ -60,18 +65,20 @@ var _previously_supported: bool = false
 var _jump_requested: bool = false
 var _jump_support_lock: float = 0.0
 var _desired_yaw_rate: float = 0.0
+var _last_body_yaw: float = 0.0
 
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	can_sleep = false
 
-	# Оставляем физическому телу только вращение вокруг вертикальной оси.
+	# Оставляем физическому телу вращение только вокруг вертикальной оси.
 	axis_lock_angular_x = true
 	axis_lock_angular_z = true
 	axis_lock_angular_y = false
 
 	target_ray_gap = standing_ray_gap
+	_last_body_yaw = rotation.y
 
 	if ground_ray_left != null:
 		ground_ray_left.add_exception(self)
@@ -79,16 +86,15 @@ func _ready() -> void:
 	if ground_ray_right != null:
 		ground_ray_right.add_exception(self)
 
-
 func _physics_process(delta: float) -> void:
-	_jump_support_lock = maxf(0.0, _jump_support_lock - delta)
+	_compensate_actual_body_yaw()
 
+	_jump_support_lock = maxf(0.0, _jump_support_lock - delta)
 	_update_target_ray_gap()
 	_update_ground_ray_data()
 	_apply_horizontal_movement(delta)
 	_update_body_yaw(delta)
 	_update_camera_pitch(delta)
-
 
 func _integrate_forces(state: PhysicsDirectBodyState3D) -> void:
 	if _jump_requested and _has_two_ground_hits():
@@ -136,6 +142,29 @@ func _integrate_forces(state: PhysicsDirectBodyState3D) -> void:
 		landed.emit()
 
 	_previously_supported = true
+
+func _compensate_actual_body_yaw() -> void:
+	var current_body_yaw := rotation.y
+	var actual_yaw_delta := wrapf(
+		current_body_yaw - _last_body_yaw,
+		-PI,
+		PI
+	)
+
+	_last_body_yaw = current_body_yaw
+
+	if camera_pivot == null or is_zero_approx(actual_yaw_delta):
+		return
+
+	# Тело уже повернулось на actual_yaw_delta.
+	# Компенсируем только этот реально пройденный угол.
+	camera_pivot.rotation.y = wrapf(
+		camera_pivot.rotation.y - actual_yaw_delta,
+		-PI,
+		PI
+	)
+
+
 
 func _update_target_ray_gap() -> void:
 	var axis_base_height := 0.0
@@ -266,36 +295,42 @@ func _get_move_speed() -> float:
 
 	return walk_speed
 
-
-func _update_body_yaw(delta: float) -> void:
+func _update_body_yaw(_delta: float) -> void:
 	if camera_pivot == null:
 		_desired_yaw_rate = 0.0
 		return
 
-	var camera_offset: float = wrapf(camera_pivot.rotation.y, -PI, PI)
-	var dead_zone: float = deg_to_rad(camera_dead_zone_degrees)
+	var camera_offset := wrapf(
+		camera_pivot.rotation.y,
+		-PI,
+		PI
+	)
 
+	var dead_zone := deg_to_rad(camera_dead_zone_degrees)
+
+	# При движении мёртвая зона уменьшается, но не до нуля:
+	# иначе даже микроскопическая ошибка постоянно запускает поворот.
 	if _has_movement_input():
-		dead_zone = 0.0
+		dead_zone = deg_to_rad(2.0)
 
 	if absf(camera_offset) <= dead_zone:
 		_desired_yaw_rate = 0.0
 		return
 
-	var turn_error: float = (
+	var turn_error := (
 		absf(camera_offset) - dead_zone
 	) * signf(camera_offset)
 
+	# Небольшая угловая ошибка даёт небольшую скорость;
+	# крупная ограничивается body_turn_speed.
+	var turn_gain := 20.0
 	_desired_yaw_rate = clampf(
-		turn_error / maxf(delta, 0.0001),
+		turn_error * turn_gain,
 		-body_turn_speed,
 		body_turn_speed
 	)
 
-	# Компенсируем поворот тела на pivot, чтобы направление камеры
-	# относительно взгляда игрока не изменилось при доворачивании.
-	camera_pivot.rotation.y -= _desired_yaw_rate * delta
-	camera_pivot.rotation.y = wrapf(camera_pivot.rotation.y, -PI, PI)
+
 
 func _update_camera_pitch(delta: float) -> void:
 	if camera_pivot == null or camera_pitch_pivot == null:

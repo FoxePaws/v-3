@@ -51,6 +51,9 @@ var base_local_transform: Transform3D = Transform3D.IDENTITY
 var saved_local_transform: Transform3D = Transform3D.IDENTITY
 
 
+
+
+
 func _ready() -> void:
 	base_local_transform = transform
 	saved_local_transform = transform

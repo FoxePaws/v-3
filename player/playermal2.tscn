@@ -920,7 +920,6 @@ ring_segments = 4
 
 [node name="Playermal" type="RigidBody3D" unique_id=682005100 node_paths=PackedStringArray("camera", "camera_pivot", "ground_ray_left", "ground_ray_right", "axis_base", "camera_pitch_pivot")]
 collision_layer = 2
-mass = 0.001
 physics_material_override = SubResource("PhysicsMaterial_hhkwr")
 script = ExtResource("1_rj8ox")
 camera = NodePath("Root/CameraPivot/of/Camera3D")
@@ -934,7 +933,7 @@ support_stiffness = 50.0
 support_damping = 9.0
 max_support_correction = 100.0
 axis_base = NodePath("procedural_leg/AxisBase")
-body_turn_speed = 20.0
+body_turn_speed = 100.0
 vertical_body_follow_speed = 10.0
 camera_pitch_pivot = NodePath("Root/CameraPivot/of")
 
