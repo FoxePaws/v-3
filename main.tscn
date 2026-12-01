@@ -27,6 +27,7 @@
 [ext_resource type="PackedScene" uid="uid://cnr5yhrplnrx4" path="res://Props/door_dunamic.tscn" id="26_lswn8"]
 [ext_resource type="PackedScene" uid="uid://dhnfjr5lk3akd" path="res://player/playermal2.tscn" id="27_a6jrf"]
 [ext_resource type="PackedScene" uid="uid://bxgrpcyv51wnq" path="res://Props/bed.tscn" id="27_xuqvo"]
+[ext_resource type="PackedScene" uid="uid://c3kwxpe1wo861" path="res://Props/stairs.tscn" id="28_xuqvo"]
 
 [sub_resource type="Gradient" id="Gradient_074og"]
 
@@ -294,3 +295,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.0884333, 0.057568252, 3.966
 
 [node name="Playermal" parent="." unique_id=682005100 instance=ExtResource("27_a6jrf")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2229253, 1.0899999, 0.16654968)
+
+[node name="StaticBody3D" parent="." unique_id=541702017 instance=ExtResource("28_xuqvo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.925172, -0.009878159, -11.192781)

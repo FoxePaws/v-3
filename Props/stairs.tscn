@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://c3kwxpe1wo861"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_onkwe"]
+size = Vector3(2.3222656, 0.31793213, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_nb5cy"]
+size = Vector3(2.3105469, 0.3114624, 1)
+
+[node name="StaticBody3D" type="StaticBody3D" unique_id=541702017]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=676886775]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.16201782, 0)
+shape = SubResource("BoxShape3D_onkwe")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1005965355]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15560913, 0)
+mesh = SubResource("BoxMesh_nb5cy")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="." unique_id=913345106]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.47137475, -0.82951796)
+shape = SubResource("BoxShape3D_onkwe")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=2070349116]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.46496606, -0.83151543)
+mesh = SubResource("BoxMesh_nb5cy")
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="." unique_id=1005243225]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7812083, -1.61519)
+shape = SubResource("BoxShape3D_onkwe")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="." unique_id=976321335]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7747996, -1.6195346)
+mesh = SubResource("BoxMesh_nb5cy")
+
+[node name="CollisionShape3D4" type="CollisionShape3D" parent="." unique_id=701990603]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.080008, -2.367092)
+shape = SubResource("BoxShape3D_onkwe")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="." unique_id=1639296148]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0735993, -2.37247)
+mesh = SubResource("BoxMesh_nb5cy")
+
+[node name="CollisionShape3D5" type="CollisionShape3D" parent="." unique_id=407498529]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.387586, -3.1217942)
+shape = SubResource("BoxShape3D_onkwe")
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="." unique_id=1648341004]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3811773, -3.1217942)
+mesh = SubResource("BoxMesh_nb5cy")
