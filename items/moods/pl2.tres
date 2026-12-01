@@ -7,7 +7,9 @@ script = ExtResource("1_wp8ik")
 effect_id = &"plp2"
 display_name = "plp2"
 description = "plp2"
-duration_world_seconds = 120.0
+duration_world_seconds = 577.1
 modifiers = Dictionary[String, float]({
-"max_willpower_multiplier": 0.9
+"max_willpower_multiplier": 0.8,
+"sprint_speed_multiplier": 0.6,
+"walk_speed_multiplier": 0.7
 })

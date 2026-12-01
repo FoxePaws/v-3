@@ -61,8 +61,8 @@ func _update_movement_meter(delta: float, player: Player) -> void:
 		return
 
 	var horizontal_velocity: Vector2 = Vector2(
-		player.velocity.x,
-		player.velocity.z
+		player.linear_velocity.x,
+		player.linear_velocity.z
 	)
 	var horizontal_speed: float = horizontal_velocity.length()
 

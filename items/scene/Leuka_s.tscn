@@ -59,6 +59,7 @@ collision_layer = 8
 script = ExtResource("1_xtrcq")
 item_id = &"leuka2_s.gd"
 display_name = "leuka2_s.gd"
+item_weight = 15.0
 item_collision_layer = 10
 item_collision_mask = 3
 

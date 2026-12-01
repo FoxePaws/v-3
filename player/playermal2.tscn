@@ -57,7 +57,7 @@ stream_4/stream = ExtResource("7_xb0rv")
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_5i8rw"]
 radius = 0.23388672
-height = 1.1279297
+height = 1.2001953
 
 [sub_resource type="Skin" id="Skin_vvqjq"]
 resource_name = "Skin"
@@ -1034,7 +1034,7 @@ volume_db = -0.025
 script = ExtResource("2_aycrr")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=192586031]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.28896475, -0.05997765)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25283194, -0.05997765)
 shape = SubResource("CapsuleShape3D_5i8rw")
 
 [node name="Root" type="Node3D" parent="." unique_id=502840630]
@@ -2703,6 +2703,8 @@ base_jump_velocity = 4.0
 base_willpower_recovery = 0.3
 base_stamina_recovery = 2.0
 recovery_delay = 2.75
+max_walk_weight_penalty = 0.6
+max_sprint_weight_penalty = 0.8
 satiety_loss_per_world_second = 0.00079999999999999
 thirst_loss_per_world_second = 0.0007
 needs_update_interval = 1.0

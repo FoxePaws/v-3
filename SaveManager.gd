@@ -597,7 +597,7 @@ func _restore_player_transform(player: Player, player_data: Dictionary) -> void:
 		player.global_transform.basis.get_rotation_quaternion()
 	)
 
-	player.velocity = Vector3.ZERO
+
 	player.global_transform = Transform3D(Basis(rotation), position)
 
 
