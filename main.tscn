@@ -11,6 +11,7 @@
 [ext_resource type="Texture2D" uid="uid://dja6ya1pigwv2" path="res://textures/StarField.jpg" id="4_074og"]
 [ext_resource type="PackedScene" uid="uid://drjtvawg4ta0c" path="res://Props/static_bodylove_3d.tscn" id="7_272bh"]
 [ext_resource type="PackedScene" uid="uid://dlxtblj4bs1oo" path="res://items/actions/act/pivot_rotation_hand_action.tscn" id="8_1u8w0"]
+[ext_resource type="PackedScene" uid="uid://dtufiwqso4q1s" path="res://Props/Torseat.tscn" id="8_qsp4k"]
 [ext_resource type="PackedScene" uid="uid://bjym28001jhqc" path="res://items/actions/act/local_z_hand_action.tscn" id="9_d13ii"]
 [ext_resource type="PackedScene" uid="uid://lhuyyarhg5ve" path="res://items/scene/Sw.tscn" id="10_ryguw"]
 [ext_resource type="PackedScene" uid="uid://dmo1ghbwifhf6" path="res://items/scene/sponge.tscn" id="11_d13ii"]
@@ -217,6 +218,9 @@ shape = SubResource("BoxShape3D_onkwe")
 
 [node name="RigidBody3D" parent="ground/StaticBody3D" unique_id=1367486579 instance=ExtResource("3_efxa6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.251112, 0.49999976, -10.457365)
+
+[node name="Torseat" parent="ground/StaticBody3D" unique_id=608771778 instance=ExtResource("8_qsp4k")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.8963146, 0.82868004, -0.33938324)
 
 [node name="StaticBody3D2" type="StaticBody3D" parent="ground" unique_id=1439521744]
 transform = Transform3D(2.997795, -4.0016527, 0, 4.0016527, 2.997795, 0, 0, 0, 5, 9.151661, -1.0860686, -16.621857)

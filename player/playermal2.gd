@@ -13,6 +13,8 @@ signal landed
 @export var ground_ray_right: RayCast3D
 @export var axis_base: Node3D
 
+
+
 @export var stats: PlayerStats
 @export var equipment: EquipmentComponent
 @export var inventory_ui: InventoryUI
@@ -21,6 +23,11 @@ signal landed
 @export var right_hand: HandController
 @export var left_hand: HandController
 @export var hand_interaction_controller: HandInteractionController
+
+@export var seat_interaction_controller: SeatInteractionController
+
+var is_seated: bool = false
+
 
 @export_category("Movement")
 @export var walk_speed: float = 4.0
@@ -53,6 +60,9 @@ signal landed
 @export var vertical_dead_zone_upper_degrees: float = 25.0
 @export var min_body_pitch_degrees: float = -35.0
 @export var max_body_pitch_degrees: float = 35.0
+@export_range(1.0, 179.0, 1.0) var camera_max_yaw_degrees: float = 110.0
+
+
 
 var active_hand: HandController = null
 var hand_rotation_mode: bool = false
@@ -127,12 +137,15 @@ func _ready() -> void:
 	if hud != null and hud.has_method("bind_stats") and stats != null:
 		hud.call("bind_stats", stats)
 
-
 func _physics_process(delta: float) -> void:
+	if is_seated:
+		_jump_requested = false
+		_update_camera_pitch(delta)
+		return
+
+	# Ниже остаётся существующий код без изменений.
 	_compensate_actual_body_yaw()
-
 	_jump_support_lock = maxf(0.0, _jump_support_lock - delta)
-
 	_update_target_ray_gap()
 	_update_ground_ray_data()
 	_apply_horizontal_movement(delta)
@@ -145,6 +158,12 @@ func _process(_delta: float) -> void:
 
 
 func _integrate_forces(state: PhysicsDirectBodyState3D) -> void:
+
+	if is_seated:
+		_jump_requested = false
+		_desired_yaw_rate = 0.0
+		return
+
 	if _jump_requested and _has_two_ground_hits():
 		var can_jump := (
 			stats == null
@@ -208,6 +227,14 @@ func _integrate_forces(state: PhysicsDirectBodyState3D) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	
+	if event.is_action_pressed(&"sit_toggle"):
+		if seat_interaction_controller != null:
+			seat_interaction_controller.toggle_seat()
+		get_viewport().set_input_as_handled()
+		return
+
+	
 	if event.is_action_pressed(&"inventory"):
 		if inventory_ui != null:
 			inventory_ui.toggle_player_ui()
@@ -618,18 +645,30 @@ func _update_camera_pitch(delta: float) -> void:
 	# Наклон камеры разделён между camera_pivot и узлом of.
 	camera_pitch_pivot.rotation.x = view_pitch - camera_pivot.rotation.x
 
-
 func _rotate_camera_by_mouse(relative: Vector2) -> void:
 	if camera_pivot == null:
 		return
 
 	camera_pivot.rotation.y -= relative.x * mouse_sensitivity
+	_limit_camera_yaw()
 
 	view_pitch -= relative.y * mouse_sensitivity
 	view_pitch = clampf(
 		view_pitch,
 		deg_to_rad(min_pitch_degrees),
 		deg_to_rad(max_pitch_degrees)
+	)
+
+
+func _limit_camera_yaw() -> void:
+	if camera_pivot == null:
+		return
+
+	var max_yaw := deg_to_rad(camera_max_yaw_degrees)
+	camera_pivot.rotation.y = clampf(
+		wrapf(camera_pivot.rotation.y, -PI, PI),
+		-max_yaw,
+		max_yaw
 	)
 
 

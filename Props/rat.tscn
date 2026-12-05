@@ -1,6 +1,7 @@
 [gd_scene format=4 uid="uid://datumxyio33qi"]
 
 [ext_resource type="Texture2D" uid="uid://t6mbs0ynybpy" path="res://Props/rat.png" id="1_qgsmp"]
+[ext_resource type="PackedScene" uid="uid://crhsxhfm3gyhb" path="res://Props/seat.tscn" id="2_knpum"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xl1m0"]
 resource_name = "mtl_sewer_rat"
@@ -61,3 +62,17 @@ shape = SubResource("ConcavePolygonShape3D_qay1a")
 [node name="GPUParticlesCollisionBox3D" type="GPUParticlesCollisionBox3D" parent="." unique_id=310992044]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75205815, 0.059265137)
 size = Vector3(2, 2, 5.4368896)
+
+[node name="Seat" parent="." unique_id=78966068 instance=ExtResource("2_knpum")]
+transform = Transform3D(-0.99999994, 0, 8.742277e-08, 0, 1, 0, -8.742277e-08, 0, -0.99999994, 0, 1.6568719, 0)
+
+[node name="LeftFootMarker" parent="Seat" index="1" unique_id=674319135]
+transform = Transform3D(0.9999996, 0, 1.4210855e-14, 0, 1, 0, -1.4210855e-14, 0, 0.9999996, -0.53274107, -0.5187479, -0.6767311)
+
+[node name="RightFootMarker" parent="Seat" index="2" unique_id=1298459405]
+transform = Transform3D(0.9999995, 0, 1.4210855e-14, 0, 1, 0, -1.4210855e-14, 0, 0.9999995, 0.51854813, -0.5630194, -0.6771379)
+
+[node name="CollisionShape3D" parent="Seat/SeatArea" parent_id_path=PackedInt32Array(78966068, 2063959404) index="0" unique_id=837009376]
+transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 0, -0.70844805, 0)
+
+[editable path="Seat"]

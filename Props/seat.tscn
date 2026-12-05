@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://crhsxhfm3gyhb"]
+
+[ext_resource type="Script" uid="uid://r4b4wael4a7l" path="res://Props/SeatController.gd" id="1_bn7dt"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_onkwe"]
+radius = 1.0
+
+[node name="Seat" type="Node3D" unique_id=78966068 node_paths=PackedStringArray("seat_area", "sit_marker", "exit_marker", "left_foot_marker", "right_foot_marker")]
+script = ExtResource("1_bn7dt")
+seat_area = NodePath("SeatArea")
+sit_marker = NodePath("SitMarker")
+exit_marker = NodePath("ExitMarker")
+left_foot_marker = NodePath("LeftFootMarker")
+right_foot_marker = NodePath("RightFootMarker")
+
+[node name="SitMarker" type="Marker3D" parent="." unique_id=980589097]
+
+[node name="LeftFootMarker" type="Marker3D" parent="." unique_id=674319135]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3, -0.344, -1.151)
+
+[node name="RightFootMarker" type="Marker3D" parent="." unique_id=1298459405]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, -0.344, -1.151)
+
+[node name="ExitMarker" type="Marker3D" parent="." unique_id=1946695113]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.47950974, 0)
+
+[node name="SeatArea" type="Area3D" parent="." unique_id=2063959404]
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SeatArea" unique_id=837009376]
+shape = SubResource("SphereShape3D_onkwe")

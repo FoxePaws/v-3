@@ -31,6 +31,7 @@
 [ext_resource type="PackedScene" uid="uid://djgux8bn7y1pi" path="res://ui/sleep_window.tscn" id="26_5dump"]
 [ext_resource type="Resource" uid="uid://cix7i7fk0o2cx" path="res://items/moods/sleep_gr.tres" id="27_1pw4h"]
 [ext_resource type="Script" uid="uid://op8ons0gc564" path="res://player/procedural_leg_controller.gd" id="28_pp5kq"]
+[ext_resource type="Script" uid="uid://ddhmc0medchrp" path="res://player/SeatInteractionController.gd" id="32_v0wxy"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_hhkwr"]
 friction = 0.0
@@ -920,8 +921,9 @@ ring_segments = 4
 rings = 8
 ring_segments = 4
 
-[node name="Playermal" type="RigidBody3D" unique_id=682005100 node_paths=PackedStringArray("camera", "camera_3p", "camera_pivot", "camera_pitch_pivot", "ground_ray_left", "ground_ray_right", "axis_base", "stats", "equipment", "inventory_ui", "hud", "right_hand", "left_hand", "hand_interaction_controller")]
+[node name="Playermal" type="RigidBody3D" unique_id=682005100 node_paths=PackedStringArray("camera", "camera_3p", "camera_pivot", "camera_pitch_pivot", "ground_ray_left", "ground_ray_right", "axis_base", "stats", "equipment", "inventory_ui", "hud", "right_hand", "left_hand", "hand_interaction_controller", "seat_interaction_controller")]
 collision_layer = 2
+mass = 54.317
 physics_material_override = SubResource("PhysicsMaterial_hhkwr")
 script = ExtResource("1_rj8ox")
 camera = NodePath("Root/CameraPivot/of/Camera3D")
@@ -938,6 +940,7 @@ hud = NodePath("HUD")
 right_hand = NodePath("Root/R_Hand_Base/RightHand")
 left_hand = NodePath("Root/L_Hand_Base/LeftHand")
 hand_interaction_controller = NodePath("HandInteractionController")
+seat_interaction_controller = NodePath("SeatInteractionController")
 walk_speed = 2.0
 sprint_speed = 4.0
 air_acceleration = 1.0
@@ -950,6 +953,7 @@ support_damping = 9.0
 max_support_correction = 100.0
 body_turn_speed = 100.0
 vertical_body_follow_speed = 10.0
+camera_max_yaw_degrees = 130.0
 
 [node name="procedural_leg" type="Node3D" parent="." unique_id=1878109639 node_paths=PackedStringArray("player", "left_orbit_axis", "left_orbit_marker", "left_ground_ray", "left_ik_target", "right_orbit_axis", "right_orbit_marker", "right_ground_ray", "right_ik_target", "step_audio")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.045, 0)
@@ -2236,7 +2240,7 @@ settings/0/invert = 0
 settings/0/additive = false
 
 [node name="chest2" type="CopyTransformModifier3D" parent="Root/Mal/Armature/Skeleton3D" unique_id=1704207407]
-influence = 0.7
+influence = 0.5
 setting_count = 1
 settings/0/amount = 1.0
 settings/0/apply_bone_name = "Chest"
@@ -2424,7 +2428,7 @@ settings/1/enable_all_child_collisions = true
 settings/1/exclude_collision_count = 0
 
 [node name="SpringBoneCollisionCapsule3D" type="SpringBoneCollisionCapsule3D" parent="Root/Mal/Armature/Skeleton3D/Chest bounse" unique_id=1864414829]
-transform = Transform3D(0.9999998, 6.891787e-08, -5.5879354e-09, 2.7008355e-08, -0.99999994, 2.3841858e-07, -3.7252903e-09, -1.1920929e-07, -1, 0.29999998, 0.8850001, -0.010000087)
+transform = Transform3D(0.9999998, 4.5634806e-08, 5.5879354e-09, 1.13621354e-07, -0.9999998, 2.0861626e-07, 1.1175871e-08, -1.4901161e-07, -0.99999994, 0.30000007, 0.8850002, -0.010000002)
 bone_name = "Hand.R"
 bone = 88
 position_offset = Vector3(0, 0.115, 0.01)
@@ -2519,12 +2523,12 @@ settings/1/enable_all_child_collisions = true
 settings/1/exclude_collision_count = 0
 
 [node name="BoneAttachment3D" type="BoneAttachment3D" parent="Root/Mal/Armature/Skeleton3D" unique_id=1379149488]
-transform = Transform3D(-1, -2.1827873e-11, -8.754432e-08, -1.4551915e-11, 0.9999999, 8.940697e-08, 8.7486114e-08, 1.6391277e-07, -0.99999994, 5.4035942e-12, 1.5855108, -1.21071935e-08)
+transform = Transform3D(-1, 1.4551915e-11, -8.763163e-08, 1.8189894e-11, 0.9999999, -1.4901161e-08, 8.754432e-08, 2.9802322e-08, -0.9999999, 1.0226126e-12, 1.5855108, -1.0244548e-08)
 bone_name = "Head"
 bone_idx = 25
 
 [node name="BoneAttachment3D3" type="BoneAttachment3D" parent="Root/Mal/Armature/Skeleton3D" unique_id=391792192]
-transform = Transform3D(-0.9999999, 2.7759288e-09, 0.00048324745, 4.8235648e-05, 0.9950065, 0.099809885, -0.00048083407, 0.0998099, -0.9950064, -9.571823e-10, 1.2300498, -0.012514896)
+transform = Transform3D(-0.99999994, 2.7795672e-09, 0.00034520903, 3.445805e-05, 0.99500644, 0.0998099, -0.00034348498, 0.0998099, -0.9950064, -9.571823e-10, 1.2300498, -0.012514896)
 bone_name = "Chest"
 bone_idx = 15
 
@@ -2722,10 +2726,14 @@ sleep_window_scene = ExtResource("26_5dump")
 default_sleep_effect = ExtResource("27_1pw4h")
 
 [node name="PoleR" type="Marker3D" parent="." unique_id=194907502]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.30814138, -0.45499998, -0.87096643)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.37247106, -0.45499998, -0.87096643)
 
 [node name="PoleL" type="Marker3D" parent="." unique_id=1648892713]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3626882, -0.45499998, -0.87096643)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.44651765, -0.45499998, -0.87096643)
+
+[node name="SeatInteractionController" type="Node3D" parent="." unique_id=1478783185 node_paths=PackedStringArray("player")]
+script = ExtResource("32_v0wxy")
+player = NodePath("..")
 
 [editable path="InventoryUI"]
 [editable path="InventoryUI/PlayerWindow/GridContainer/Head"]
