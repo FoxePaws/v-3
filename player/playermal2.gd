@@ -26,6 +26,9 @@ signal landed
 
 @export var seat_interaction_controller: SeatInteractionController
 
+@export var vehicle_interaction_controller: VehicleInteractionController
+
+
 var is_seated: bool = false
 
 
@@ -136,6 +139,10 @@ func _ready() -> void:
 
 	if hud != null and hud.has_method("bind_stats") and stats != null:
 		hud.call("bind_stats", stats)
+
+	if vehicle_interaction_controller != null:
+		vehicle_interaction_controller.player = self
+
 
 func _physics_process(delta: float) -> void:
 	if is_seated:
@@ -285,6 +292,15 @@ func _unhandled_input(event: InputEvent) -> void:
 				Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 				get_viewport().set_input_as_handled()
 		return
+
+	if (
+		vehicle_interaction_controller != null
+		and vehicle_interaction_controller.handle_input(event)
+	):
+		get_viewport().set_input_as_handled()
+		return
+
+
 
 	if (
 		hand_interaction_controller != null

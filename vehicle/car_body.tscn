@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://c0u8knn14spq3"]
+
+[ext_resource type="Script" uid="uid://bhf3oqoienus0" path="res://vehicle/vehicle_chassis.gd" id="1_24bfu"]
+[ext_resource type="Script" uid="uid://d0qkn6tyfxl10" path="res://items/core/item_instance.gd" id="1_ddh6q"]
+[ext_resource type="Script" uid="uid://cfo7ghugghgar" path="res://vehicle/vehicle_mount.gd" id="2_mstil"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_onkwe"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_nb5cy"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_onkwe"]
+
+[node name="CarBody" type="RigidBody3D" unique_id=353115480]
+script = ExtResource("1_ddh6q")
+item_id = &"Car"
+display_name = "Car"
+description = "Car"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=949662677]
+mesh = SubResource("BoxMesh_onkwe")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1002502692]
+shape = SubResource("BoxShape3D_nb5cy")
+
+[node name="VehicleChassis" type="Node3D" parent="." unique_id=115846881]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.79575825, 0)
+script = ExtResource("1_24bfu")
+
+[node name="Mount" type="Node3D" parent="VehicleChassis" unique_id=124117456 node_paths=PackedStringArray("attachment_point")]
+script = ExtResource("2_mstil")
+slot_id = &"seat"
+allowed_part_types = Array[StringName]([&"seat"])
+attachment_point = NodePath("AttachmentPoint")
+capacity = 1
+hide_item_models = false
+
+[node name="AttachmentPoint" type="Marker3D" parent="VehicleChassis/Mount" unique_id=283207984]
+
+[node name="InteractionArea" type="Area3D" parent="VehicleChassis/Mount" unique_id=1672201380]
+priority = 1
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="VehicleChassis/Mount/InteractionArea" unique_id=1335844994]
+shape = SubResource("SphereShape3D_onkwe")

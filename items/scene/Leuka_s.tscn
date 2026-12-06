@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://d0qkn6tyfxl10" path="res://items/core/item_instance.gd" id="1_xtrcq"]
 [ext_resource type="Script" uid="uid://n77l3xetfruv" path="res://items/core/item_container.gd" id="2_g40hl"]
 [ext_resource type="Script" uid="uid://clo28ghxwleoa" path="res://items/core/item_equip.gd" id="3_givvn"]
+[ext_resource type="Script" uid="uid://dwsha4had5kt7" path="res://vehicle/tool_item_component.gd" id="5_3dfdg"]
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_onkwe"]
 lifetime_randomness = 0.16
@@ -102,3 +103,7 @@ bone_name = &"Head"
 [node name="Leuka" type="Node3D" parent="." unique_id=869020977 node_paths=PackedStringArray("water_particles")]
 script = ExtResource("1_ib5nm")
 water_particles = NodePath("../WaterParticles")
+
+[node name="ToolItemComponent" type="Node3D" parent="." unique_id=1283159840]
+script = ExtResource("5_3dfdg")
+tool_kind = &"wrench"

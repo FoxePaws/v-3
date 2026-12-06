@@ -29,6 +29,9 @@
 [ext_resource type="PackedScene" uid="uid://dhnfjr5lk3akd" path="res://player/playermal2.tscn" id="27_a6jrf"]
 [ext_resource type="PackedScene" uid="uid://bxgrpcyv51wnq" path="res://Props/bed.tscn" id="27_xuqvo"]
 [ext_resource type="PackedScene" uid="uid://c3kwxpe1wo861" path="res://Props/stairs.tscn" id="28_xuqvo"]
+[ext_resource type="PackedScene" uid="uid://c0u8knn14spq3" path="res://vehicle/car_body.tscn" id="30_seu75"]
+[ext_resource type="PackedScene" uid="uid://bl3vrrhjqf5mo" path="res://vehicle/Parts/vseat.tscn" id="31_htxhm"]
+[ext_resource type="PackedScene" uid="uid://c0thrrh4thqxw" path="res://items/scene/wrench.tscn" id="32_htxhm"]
 
 [sub_resource type="Gradient" id="Gradient_074og"]
 
@@ -302,3 +305,18 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2229253, 1.0899999, 0.1665
 
 [node name="StaticBody3D" parent="." unique_id=541702017 instance=ExtResource("28_xuqvo")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.925172, -0.009878159, -11.192781)
+
+[node name="CarBody" parent="." unique_id=353115480 instance=ExtResource("30_seu75")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.66379, 0.49000025, -4.3156543)
+
+[node name="ItemSpawner13" parent="." unique_id=1727985505 instance=ExtResource("3_h2yge")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.041208, 0.124922335, -0.4376502)
+item_scene = ExtResource("31_htxhm")
+
+[node name="ItemSpawner14" parent="." unique_id=1350656231 instance=ExtResource("3_h2yge")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.138303, 0.124922335, -0.43492484)
+item_scene = ExtResource("30_seu75")
+
+[node name="ItemSpawner15" parent="." unique_id=622625652 instance=ExtResource("3_h2yge")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.34576, 0.24984467, -0.45666265)
+item_scene = ExtResource("32_htxhm")

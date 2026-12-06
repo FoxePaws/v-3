@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://bl3vrrhjqf5mo"]
+
+[ext_resource type="Script" uid="uid://d0qkn6tyfxl10" path="res://items/core/item_instance.gd" id="1_in31m"]
+[ext_resource type="Script" uid="uid://cmybkiwlbred2" path="res://vehicle/vehicle_part_component.gd" id="2_886q5"]
+[ext_resource type="PackedScene" uid="uid://crhsxhfm3gyhb" path="res://Props/seat.tscn" id="3_886q5"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_onkwe"]
+height = 0.19999999
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_onkwe"]
+height = 0.19999999
+
+[node name="Vseat" type="RigidBody3D" unique_id=97058318]
+script = ExtResource("1_in31m")
+item_id = &"Vseat"
+display_name = "Vseat"
+description = "Vseat"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1114863880]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.099999994, 0)
+shape = SubResource("CylinderShape3D_onkwe")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=103733992]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.10852948, 0)
+mesh = SubResource("CylinderMesh_onkwe")
+
+[node name="VehiclePartComponent" type="Node3D" parent="." unique_id=252082829 node_paths=PackedStringArray("mount_marker")]
+script = ExtResource("2_886q5")
+part_type = &"seat"
+requires_empty_slot_ids = Array[StringName]([&"seat"])
+mount_marker = NodePath("../Marker3D")
+
+[node name="Marker3D" type="Marker3D" parent="." unique_id=983030487]
+
+[node name="Seat" parent="." unique_id=78966068 instance=ExtResource("3_886q5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.47293222, 0)

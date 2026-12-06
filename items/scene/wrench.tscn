@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://c0thrrh4thqxw"]
+
+[ext_resource type="Script" uid="uid://d0qkn6tyfxl10" path="res://items/core/item_instance.gd" id="1_bqspc"]
+[ext_resource type="Script" uid="uid://dwsha4had5kt7" path="res://vehicle/tool_item_component.gd" id="2_0r4w2"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_onkwe"]
+size = Vector3(0.29492188, 0.6876221, 0.11230469)
+
+[sub_resource type="BoxMesh" id="BoxMesh_onkwe"]
+size = Vector3(0.1, 0.5, 0.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_28otn"]
+size = Vector3(0.1, 0.14257813, 0.1)
+
+[sub_resource type="PrismMesh" id="PrismMesh_onkwe"]
+left_to_right = 1.0
+size = Vector3(0.1, 0.1, 0.1)
+
+[node name="wrench" type="RigidBody3D" unique_id=398141708 node_paths=PackedStringArray("primary_grip_point")]
+script = ExtResource("1_bqspc")
+item_id = &"wrench"
+display_name = "wrench"
+description = "wrench"
+primary_grip_point = NodePath("pr")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1008987619]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3418579, 0)
+shape = SubResource("BoxShape3D_onkwe")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1010003301]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+mesh = SubResource("BoxMesh_onkwe")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=1975881909]
+transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, 0, 0.55, 0)
+mesh = SubResource("BoxMesh_28otn")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="." unique_id=1550610994]
+transform = Transform3D(-0.99989516, -0.014479786, 0, 0.014479786, -0.99989516, 0, 0, 0, 1, 0.12262769, 0.5492409, 6.4857304e-05)
+mesh = SubResource("PrismMesh_onkwe")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="." unique_id=1257677707]
+transform = Transform3D(0.005889848, -0.99998266, 0, 0.99998266, 0.005889848, 0, 0, 0, 1, -0.122039855, 0.5505826, 0.000129655)
+mesh = SubResource("PrismMesh_onkwe")
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="." unique_id=1804429677]
+transform = Transform3D(0.99999636, -0.0027005249, 0, 0.0027005249, 0.99999636, 0, 0, 0, 1, -0.12328175, 0.651065, 0.0001944527)
+mesh = SubResource("PrismMesh_onkwe")
+
+[node name="MeshInstance3D6" type="MeshInstance3D" parent="." unique_id=1582016613]
+transform = Transform3D(0.011290697, 0.99993634, 0, -0.99993634, 0.011290697, 0, 0, 0, 1, 0.12136446, 0.64809734, 0.0002592504)
+mesh = SubResource("PrismMesh_onkwe")
+
+[node name="pr" type="Marker3D" parent="." unique_id=1925607676]
+transform = Transform3D(1, 0, 0, 0, 0.3639564, -0.931416, 0, 0.931416, 0.3639564, 0, 0.2440609, 0)
+
+[node name="ToolItemComponent" type="Node3D" parent="." unique_id=1553658115]
+script = ExtResource("2_0r4w2")
+tool_kind = &"wrench"

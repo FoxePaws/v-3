@@ -32,6 +32,7 @@
 [ext_resource type="Resource" uid="uid://cix7i7fk0o2cx" path="res://items/moods/sleep_gr.tres" id="27_1pw4h"]
 [ext_resource type="Script" uid="uid://op8ons0gc564" path="res://player/procedural_leg_controller.gd" id="28_pp5kq"]
 [ext_resource type="Script" uid="uid://ddhmc0medchrp" path="res://player/SeatInteractionController.gd" id="32_v0wxy"]
+[ext_resource type="Script" uid="uid://cksthmi6y2p63" path="res://vehicle/vehicle_interaction_controller.gd" id="33_abymu"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_hhkwr"]
 friction = 0.0
@@ -921,7 +922,7 @@ ring_segments = 4
 rings = 8
 ring_segments = 4
 
-[node name="Playermal" type="RigidBody3D" unique_id=682005100 node_paths=PackedStringArray("camera", "camera_3p", "camera_pivot", "camera_pitch_pivot", "ground_ray_left", "ground_ray_right", "axis_base", "stats", "equipment", "inventory_ui", "hud", "right_hand", "left_hand", "hand_interaction_controller", "seat_interaction_controller")]
+[node name="Playermal" type="RigidBody3D" unique_id=682005100 node_paths=PackedStringArray("camera", "camera_3p", "camera_pivot", "camera_pitch_pivot", "ground_ray_left", "ground_ray_right", "axis_base", "stats", "equipment", "inventory_ui", "hud", "right_hand", "left_hand", "hand_interaction_controller", "seat_interaction_controller", "vehicle_interaction_controller")]
 collision_layer = 2
 mass = 54.317
 physics_material_override = SubResource("PhysicsMaterial_hhkwr")
@@ -941,6 +942,7 @@ right_hand = NodePath("Root/R_Hand_Base/RightHand")
 left_hand = NodePath("Root/L_Hand_Base/LeftHand")
 hand_interaction_controller = NodePath("HandInteractionController")
 seat_interaction_controller = NodePath("SeatInteractionController")
+vehicle_interaction_controller = NodePath("VehicleInteractionController")
 walk_speed = 2.0
 sprint_speed = 4.0
 air_acceleration = 1.0
@@ -2734,6 +2736,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.44651765, -0.45499998, -0.
 [node name="SeatInteractionController" type="Node3D" parent="." unique_id=1478783185 node_paths=PackedStringArray("player")]
 script = ExtResource("32_v0wxy")
 player = NodePath("..")
+
+[node name="VehicleInteractionController" type="Node3D" parent="." unique_id=21461034]
+script = ExtResource("33_abymu")
 
 [editable path="InventoryUI"]
 [editable path="InventoryUI/PlayerWindow/GridContainer/Head"]
