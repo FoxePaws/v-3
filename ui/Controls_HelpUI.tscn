@@ -1,0 +1,74 @@
+[gd_scene format=3 uid="uid://cr0vcgpc1fn1h"]
+
+[ext_resource type="Script" uid="uid://cw5vx68pgo63a" path="res://ui/canvas_layer.gd" id="1_gldli"]
+
+[node name="Сontrols_HelpUI" type="CanvasLayer" unique_id=1109511660]
+script = ExtResource("1_gldli")
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=582547271]
+offset_left = 1.0
+offset_top = 23.0
+offset_right = 1153.0
+offset_bottom = 463.0
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer" unique_id=911368399]
+layout_mode = 2
+
+[node name="GridContainer" type="GridContainer" parent="PanelContainer/MarginContainer" unique_id=2102748751]
+layout_mode = 2
+columns = 2
+
+[node name="LabelRIGHT" type="Label" parent="PanelContainer/MarginContainer/GridContainer" unique_id=1702994235]
+layout_mode = 2
+theme_override_constants/line_spacing = -9
+text = "Вращять руку - Скм  
+Сбросить позицию руки - Z 
+Двигать руку - X
+Выбрать активной правую руку - 1 
+Выбрать активной левую руку -2 
+Убрать руку - кажать клавишу выбора уже активной руки 
+Инвентарь - Таб 
+Сохранить - F5
+Загрузить - F6
+Худ - K
+Спать - U 
+Камера - V
+Сесть на сидение - G "
+horizontal_alignment = 1
+
+[node name="LabelLEFT" type="Label" parent="PanelContainer/MarginContainer/GridContainer" unique_id=1775389161]
+layout_mode = 2
+theme_override_constants/line_spacing = -9
+text = "H - помощь
+WASD - Ходьба 
+Пробел - Прыжок
+Бег - Шифт
+Приседание - Контрл 
+Взять предмет - F
+Выбросить предмет - Q
+Кинуть предмет - R
+Действие с предметом/дверю - лкм
+Вторичное дейстувие с предметом - пкм 
+Пересестить предмет между руками - С
+Медленя ходьба/Глубокий присяд - Альт 
+Отдалять приблежать руку - Колёсико мыши"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LabelBOTL" type="Label" parent="PanelContainer/MarginContainer/GridContainer" unique_id=1237091683]
+layout_mode = 2
+theme_override_constants/line_spacing = -9
+text = "-Установка предмета на машину - 
+Во второй руке иметь ключ.
+В первой нужный подходящий предмет и пкм по зоне слота детали.
+"
+horizontal_alignment = 1
+vertical_alignment = 2
+
+[node name="LabelBOTR" type="Label" parent="PanelContainer/MarginContainer/GridContainer" unique_id=1492017812]
+layout_mode = 2
+theme_override_constants/line_spacing = -9
+text = "- Снятие предмета с машины - 
+Пкм по зоне слота детали с ключём в активной руке. 
+Вторая рука должна быть свободна"
+horizontal_alignment = 1
