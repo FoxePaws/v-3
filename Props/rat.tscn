@@ -1,6 +1,6 @@
 [gd_scene format=4 uid="uid://datumxyio33qi"]
 
-[ext_resource type="Texture2D" uid="uid://t6mbs0ynybpy" path="res://Props/rat.png" id="1_qgsmp"]
+[ext_resource type="Texture2D" uid="uid://cevq7o1k6fepi" path="res://Props/rat.png" id="1_qgsmp"]
 [ext_resource type="PackedScene" uid="uid://crhsxhfm3gyhb" path="res://Props/seat.tscn" id="2_knpum"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xl1m0"]

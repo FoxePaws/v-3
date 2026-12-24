@@ -1,9 +1,9 @@
 [gd_resource type="ArrayMesh" format=4 uid="uid://cm2u22okqha38"]
 
-[ext_resource type="Texture2D" uid="uid://27r28mr2snrr" path="res://modrl/MalO For VRChat 60_Body_BaseColor.png" id="1_hhkwr"]
-[ext_resource type="Texture2D" uid="uid://dydbjhukxorks" path="res://modrl/MalO For VRChat 60_Body_MetallicSmoothnessMaps — копия.png" id="2_lxadb"]
-[ext_resource type="Texture2D" uid="uid://ccrudl8jth3pv" path="res://modrl/MalO For VRChat 60_Body_NormalMap.png" id="3_mbh8k"]
-[ext_resource type="Texture2D" uid="uid://d3oi5t3un1ef6" path="res://modrl/MalO For VRChat 60_Hair_BaseColor.png" id="4_qd7k2"]
+[ext_resource type="Texture2D" uid="uid://cls885c52gww" path="res://modrl/MalO For VRChat 60_Body_BaseColor.png" id="1_hhkwr"]
+[ext_resource type="Texture2D" uid="uid://cb7inba433f1a" path="res://modrl/MalO For VRChat 60_Body_MetallicSmoothnessMaps — копия.png" id="2_lxadb"]
+[ext_resource type="Texture2D" uid="uid://c7n5vacg4o0m0" path="res://modrl/MalO For VRChat 60_Body_NormalMap.png" id="3_mbh8k"]
+[ext_resource type="Texture2D" uid="uid://do0jbu84penp7" path="res://modrl/MalO For VRChat 60_Hair_BaseColor.png" id="4_qd7k2"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vvqjq"]
 resource_name = "Body"

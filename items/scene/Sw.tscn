@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://lhuyyarhg5ve"]
 
 [ext_resource type="Script" uid="uid://d0qkn6tyfxl10" path="res://items/core/item_instance.gd" id="1_tyc82"]
-[ext_resource type="Texture2D" uid="uid://bfyafyeeabueh" path="res://textures/ui ic/ui_PL.png" id="2_idl6u"]
+[ext_resource type="Texture2D" uid="uid://b1h0cea2m73yf" path="res://textures/ui ic/ui_PL.png" id="2_idl6u"]
 [ext_resource type="Script" uid="uid://n77l3xetfruv" path="res://items/core/item_container.gd" id="3_idl6u"]
 [ext_resource type="Script" uid="uid://clo28ghxwleoa" path="res://items/core/item_equip.gd" id="4_n358b"]
 [ext_resource type="Script" uid="uid://bqvfbbv2ky2ya" path="res://items/core/BlendShapeSetting.gd" id="5_73phu"]

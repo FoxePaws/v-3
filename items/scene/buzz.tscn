@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://d0qkn6tyfxl10" path="res://items/core/item_instance.gd" id="1_2nldk"]
 [ext_resource type="Script" uid="uid://dr0ckudxgprd8" path="res://items/scripts/buzz_item.gd" id="1_ml1w5"]
-[ext_resource type="Texture2D" uid="uid://68p63j5hkoc3" path="res://textures/1c1.png" id="3_a5su6"]
+[ext_resource type="Texture2D" uid="uid://cr6oet8squ160" path="res://textures/1c1.png" id="3_a5su6"]
 [ext_resource type="Script" uid="uid://b3ov17df7bee4" path="res://items/core/status_effect_data.gd" id="4_l83h4"]
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_2nldk"]
