@@ -13,8 +13,5 @@ export_credentials.cfg
 .mono/
 data_*/
 mono_crash.*.json
-/modrl
 *.import
-/modrl
-/textures
-/Anims
+
