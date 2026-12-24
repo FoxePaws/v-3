@@ -22,6 +22,7 @@
 [ext_resource type="PackedScene" uid="uid://dqmlcn20f6fk0" path="res://ui/hud.tscn" id="17_h8n55"]
 [ext_resource type="Script" uid="uid://bxp5xlbxsessc" path="res://player/player_stats.gd" id="18_4q1nd"]
 [ext_resource type="Resource" uid="uid://bxucr7wbquqvg" path="res://items/moods/hunger1.tres" id="19_ow2s2"]
+[ext_resource type="PackedScene" uid="uid://cr0vcgpc1fn1h" path="res://ui/Controls_HelpUI.tscn" id="20_eb7dy"]
 [ext_resource type="Resource" uid="uid://clv08o3wggx1k" path="res://items/moods/hunger2.tres" id="20_ei3t2"]
 [ext_resource type="Resource" uid="uid://c47axkrxb8u3n" path="res://items/moods/hunger3.tres" id="21_mcvmd"]
 [ext_resource type="Resource" uid="uid://p7ypwj6lnvau" path="res://items/moods/thirst1.tres" id="22_70dyy"]
@@ -2830,6 +2831,8 @@ visual_paths = Dictionary[StringName, NodePath]({
 &"Panties": NodePath("../Root/Mal/Armature/Skeleton3D/Panties"),
 &"Sweater": NodePath("../Root/Mal/Armature/Skeleton3D/Sweater")
 })
+
+[node name="Сontrols_HelpUI" parent="." unique_id=1109511660 instance=ExtResource("20_eb7dy")]
 
 [node name="InventoryUI" parent="." unique_id=1083380738 instance=ExtResource("16_7kem5")]
 
