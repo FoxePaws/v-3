@@ -1,8 +1,7 @@
 # Godot 4+ specific ignores
 .godot/
 .nomedia
-.import
-.uid
+
 
 # Imported translations (automatically generated from CSV files)
 *.translation
