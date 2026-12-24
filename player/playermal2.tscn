@@ -924,7 +924,6 @@ ring_segments = 4
 
 [node name="Playermal" type="RigidBody3D" unique_id=682005100 node_paths=PackedStringArray("camera", "camera_3p", "camera_pivot", "camera_pitch_pivot", "ground_ray_left", "ground_ray_right", "axis_base", "stats", "equipment", "inventory_ui", "hud", "right_hand", "left_hand", "hand_interaction_controller", "seat_interaction_controller", "vehicle_interaction_controller")]
 collision_layer = 2
-mass = 54.317
 physics_material_override = SubResource("PhysicsMaterial_hhkwr")
 script = ExtResource("1_rj8ox")
 camera = NodePath("Root/CameraPivot/of/Camera3D")
