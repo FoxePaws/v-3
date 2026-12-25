@@ -2,16 +2,16 @@
 
 [ext_resource type="Script" uid="uid://0ar1sq3m14jy" path="res://player/playermal2.gd" id="1_rj8ox"]
 [ext_resource type="Script" uid="uid://d3ecy8tsdcx1v" path="res://player/hand_interaction_controller.gd" id="2_aycrr"]
-[ext_resource type="AudioStream" uid="uid://r2rj4cwyi0jl" path="res://Audio/Walk/walk_barefoot_1.ogg" id="3_cc2ri"]
+[ext_resource type="AudioStream" uid="uid://camx0mkdpfkhq" path="res://Audio/Walk/hardbarefoot/hardbarefoot1.ogg" id="3_eb7dy"]
 [ext_resource type="ArrayMesh" uid="uid://cxj83hmkyuiwh" path="res://player/body.res" id="3_kp04j"]
 [ext_resource type="ArrayMesh" uid="uid://cugjrmau6bwhm" path="res://player/head.res" id="4_cc2ri"]
-[ext_resource type="AudioStream" uid="uid://4jh2w0iqhq8q" path="res://Audio/Walk/walk_barefoot_2.ogg" id="4_v0wxy"]
-[ext_resource type="AudioStream" uid="uid://koayd4exdmws" path="res://Audio/Walk/walk_barefoot_3.ogg" id="5_abymu"]
+[ext_resource type="AudioStream" uid="uid://6hgd8qv6l2rl" path="res://Audio/Walk/hardbarefoot/hardbarefoot2.ogg" id="4_xb0rv"]
+[ext_resource type="AudioStream" uid="uid://dkdtni7bx2abc" path="res://Audio/Walk/hardbarefoot/hardbarefoot3.ogg" id="5_5wrcp"]
 [ext_resource type="ArrayMesh" uid="uid://dewfkpp45m4k7" path="res://player/bra.res" id="5_v0wxy"]
 [ext_resource type="ArrayMesh" uid="uid://cm2u22okqha38" path="res://player/ears.tres" id="6_abymu"]
-[ext_resource type="AudioStream" uid="uid://cni64ntx4f2j5" path="res://Audio/Walk/walk_barefoot_4.ogg" id="6_eb7dy"]
+[ext_resource type="AudioStream" uid="uid://b4pyngox8nyfq" path="res://Audio/Walk/hardbarefoot/hardbarefoot4.ogg" id="6_ysi47"]
 [ext_resource type="ArrayMesh" uid="uid://cuq5wbsrn4d0g" path="res://player/hair.res" id="7_eb7dy"]
-[ext_resource type="AudioStream" uid="uid://d2isytfphggfx" path="res://Audio/Walk/walk_barefoot_5.ogg" id="7_xb0rv"]
+[ext_resource type="AudioStream" uid="uid://cvmnie5j35egv" path="res://Audio/Walk/hardbarefoot/hardbarefoot5.ogg" id="7_qshtr"]
 [ext_resource type="ArrayMesh" uid="uid://bxxerjt638s4p" path="res://player/panties.res" id="8_xb0rv"]
 [ext_resource type="ArrayMesh" uid="uid://du3ilxt73er43" path="res://player/sweater.res" id="9_5wrcp"]
 [ext_resource type="ArrayMesh" uid="uid://ivm66hrecgeu" path="res://player/tail.res" id="10_ysi47"]
@@ -48,15 +48,15 @@ height = 1.0
 radius = 0.1
 height = 0.2
 
-[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_aycrr"]
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_otauj"]
 random_pitch = 1.0526919
-random_volume_offset_db = 1.23
+random_volume_offset_db = 0.2
 streams_count = 5
-stream_0/stream = ExtResource("3_cc2ri")
-stream_1/stream = ExtResource("4_v0wxy")
-stream_2/stream = ExtResource("5_abymu")
-stream_3/stream = ExtResource("6_eb7dy")
-stream_4/stream = ExtResource("7_xb0rv")
+stream_0/stream = ExtResource("3_eb7dy")
+stream_1/stream = ExtResource("4_xb0rv")
+stream_2/stream = ExtResource("5_5wrcp")
+stream_3/stream = ExtResource("6_ysi47")
+stream_4/stream = ExtResource("7_qshtr")
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_5i8rw"]
 radius = 0.23388672
@@ -1033,8 +1033,14 @@ mesh = SubResource("SphereMesh_onkwe")
 
 [node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="procedural_leg" unique_id=437121828]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.0465662, 0)
-stream = SubResource("AudioStreamRandomizer_aycrr")
-volume_db = -0.025
+stream = SubResource("AudioStreamRandomizer_otauj")
+attenuation_model = 3
+volume_db = -9.0
+max_db = -0.5
+pitch_scale = 1.5
+bus = &"StepsEffects"
+attenuation_filter_cutoff_hz = 20500.0
+attenuation_filter_db = 0.0
 
 [node name="HandInteractionController" type="Node3D" parent="." unique_id=1599996718]
 script = ExtResource("2_aycrr")
