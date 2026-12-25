@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://cgb2ogdkawk57"]
+
+[ext_resource type="Script" uid="uid://das203w1wxliv" path="res://items/core/audio_collision.gd" id="1_doc6x"]
+
+[node name="CollisionAudioStreamPlayer3D" type="AudioStreamPlayer3D" unique_id=1292886615]
+script = ExtResource("1_doc6x")
