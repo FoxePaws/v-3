@@ -5,6 +5,8 @@
 [ext_resource type="Script" uid="uid://n77l3xetfruv" path="res://items/core/item_container.gd" id="2_g40hl"]
 [ext_resource type="Script" uid="uid://clo28ghxwleoa" path="res://items/core/item_equip.gd" id="3_givvn"]
 [ext_resource type="Script" uid="uid://dwsha4had5kt7" path="res://vehicle/tool_item_component.gd" id="5_3dfdg"]
+[ext_resource type="PackedScene" uid="uid://cgb2ogdkawk57" path="res://items/core/collision_audio_stream_player_3d.tscn" id="6_y5x48"]
+[ext_resource type="AudioStream" uid="uid://r2rj4cwyi0jl" path="res://Audio/Walk/walkbarefoot/walk_barefoot_1.ogg" id="7_hqern"]
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_onkwe"]
 lifetime_randomness = 0.16
@@ -57,6 +59,8 @@ height = 0.6750183
 
 [node name="RigidBody3D" type="RigidBody3D" unique_id=179585033]
 collision_layer = 8
+contact_monitor = true
+max_contacts_reported = 4
 script = ExtResource("1_xtrcq")
 item_id = &"leuka2_s.gd"
 display_name = "leuka2_s.gd"
@@ -108,3 +112,6 @@ water_particles = NodePath("../WaterParticles")
 [node name="ToolItemComponent" type="Node3D" parent="." unique_id=1283159840]
 script = ExtResource("5_3dfdg")
 tool_kind = &"wrench"
+
+[node name="CollisionAudioStreamPlayer3D" parent="." unique_id=1292886615 instance=ExtResource("6_y5x48")]
+stream = ExtResource("7_hqern")
