@@ -68,6 +68,7 @@ item_collision_mask = 3
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4607519, 0.008021355)
 emitting = false
 amount = 50
+visibility_aabb = AABB(-0.3596558, -0.14799994, -0.4010035, 0.80083716, 4.277059, 0.7942116)
 process_material = SubResource("ParticleProcessMaterial_onkwe")
 draw_pass_1 = SubResource("TorusMesh_nb5cy")
 
