@@ -52,6 +52,7 @@ restart_on_new_hit = null
 [node name="GPUParticles3D" type="GPUParticles3D" parent="HitReceiver/HeartHitEffect" unique_id=1696349683]
 emitting = false
 one_shot = true
+visibility_aabb = AABB(-1.2677022, -0.584, -3.3666682, 4.356884, 10.360458, 4.3522925)
 process_material = SubResource("ParticleProcessMaterial_onkwe")
 draw_pass_1 = SubResource("TorusMesh_nb5cy")
 
