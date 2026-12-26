@@ -60,7 +60,7 @@ height = 0.6750183
 [node name="RigidBody3D" type="RigidBody3D" unique_id=179585033]
 collision_layer = 8
 contact_monitor = true
-max_contacts_reported = 4
+max_contacts_reported = 8
 script = ExtResource("1_xtrcq")
 item_id = &"leuka2_s.gd"
 display_name = "leuka2_s.gd"
@@ -115,3 +115,5 @@ tool_kind = &"wrench"
 
 [node name="CollisionAudioStreamPlayer3D" parent="." unique_id=1292886615 instance=ExtResource("6_y5x48")]
 stream = ExtResource("7_hqern")
+volume_db = 15.0
+max_distance = 40.0

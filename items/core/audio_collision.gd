@@ -1,48 +1,194 @@
 extends AudioStreamPlayer3D
 
-# Минимальная скорость для срабатывания звука (защита от дребезжания)
-@export var min_impact_speed: float = 1.5
-# Скорость для максимальной громкости
-@export var max_impact_speed: float = 15.0
-# Кулдаун между звуками (в секундах)
-@export var cooldown: float = 0.1
+# ==============================================================================
+# НАСТРОЙКИ В ИНСПЕКТОРЕ
+# ==============================================================================
 
+# Минимальная эффективная скорость удара (в м/с) для воспроизведения звука.
+# Защищает от ложных срабатываний, когда объект неподвижно стоит на полу и слегка 
+# вибрирует. Для вытянутых цилиндров оптимально держать в районе 0.6 - 0.8 м/с.
+@export var min_impact_speed: float = 0.7
+
+# Скорость удара (в м/с), при которой звук будет проигран на максимальной громкости (0 дБ).
+# Все значения между min и max плавно масштабируют громкость удара.
+@export var max_impact_speed: float = 15.0
+
+# Минимальный интервал (кулдаун) между звуками в миллисекундах (80 мс = 0.08 сек).
+# Не позволяет звукам накладываться друг на друга при качении или скольжении.
+@export var cooldown_ms: int = 80
+
+# Коэффициент вклада угловой скорости (вращения) в общую силу удара.
+# Критически важен для вытянутых тел (например, цилиндра/ракеты): когда такой объект 
+# цепляется краем дна за пол, его линейная скорость падает, но при последующем 
+# "шлепке" всей нижней плоскостью возникает резкий скачок угловой скорости.
+@export var angular_weight: float = 1.2
+
+
+# ==============================================================================
+# ВНУТРЕННИЕ ПЕРЕМЕННЫЕ
+# ==============================================================================
+
+# Ссылка на родительский физический объект (RigidBody3D).
 var _parent_body: RigidBody3D
-var _prev_velocity: Vector3 = Vector3.ZERO
-var _can_play_sound: bool = true
+
+# Линейная и угловая скорости объекта за 1 физический кадр ДО столкновения.
+# Нужны потому, что в момент срабатывания сигнала контакта физический движок 
+# уже успевает погасить скорость объекта об препятствие.
+var _prev_linear_vel: Vector3 = Vector3.ZERO
+var _prev_angular_vel: Vector3 = Vector3.ZERO
+
+# Квадрат минимальной скорости. Вычисляется один раз на старте, чтобы не тратить 
+# ресурсы CPU на тяжелую операцию извлечения квадратного корня (sqrt) каждый кадр.
+var _min_speed_sq: float = 0.0
+
+# Время последнего проигрывания звука в миллисекундах с момента запуска игры.
+var _last_play_time: int = 0
+
+# Счетчик текущих активных контактов с поверхностями (кроме игрока).
+# Позволяет отслеживать "дошлепывание" плоскостью, когда объект уже касается пола краем.
+var _contact_count: int = 0
+
+
+# ==============================================================================
+# ИНИЦИАЛИЗАЦИЯ
+# ==============================================================================
 
 func _ready() -> void:
-	# Проверяем, что родитель — действительно RigidBody3D
+	# Получаем родителя и проверяем, что это действительно RigidBody3D.
 	_parent_body = get_parent() as RigidBody3D
 	if not _parent_body:
 		push_warning("AudioStreamPlayer3D со звуком удара должен быть дочерним для RigidBody3D!")
 		set_physics_process(false)
 		return
 
-	# Включаем мониторинг контактов у родителя (если не было включено в инспекторе)
-	_parent_body.contact_monitor = true
-	if _parent_body.max_contacts_reported < 4:
-		_parent_body.max_contacts_reported = 4
+	# Заранее возводим порог скорости в квадрат для быстрых сравнений.
+	_min_speed_sq = min_impact_speed * min_impact_speed
 
-	# Подписываемся на сигнал столкновения родителя
+	# Включаем мониторинг контактов у родительского тела.
+	# Для плоского дна цилиндра нужно минимум 8 точек контакта, так как при посадке
+	# плоскость генерирует сразу 3-4 точки опоры одновременно.
+	_parent_body.contact_monitor = true
+	if _parent_body.max_contacts_reported < 8:
+		_parent_body.max_contacts_reported = 8
+
+	# Подписываемся на вход и выход из столкновений, а также на состояние сна физического тела.
 	_parent_body.body_entered.connect(_on_parent_body_entered)
+	_parent_body.body_exited.connect(_on_parent_body_exited)
+	_parent_body.sleeping_state_changed.connect(_on_sleeping_state_changed)
+
+	# Ставим приоритет выполнения в конец физического тика (100), чтобы гарантированно 
+	# считывать скорости ПОСЛЕ того, как скрипты игрока/броска приложили к телу импульс.
+	process_physics_priority = 100
+
+	# Если объект спит при старте сцены, сразу отключаем физический цикл для экономии CPU.
+	set_physics_process(not _parent_body.sleeping)
+
+
+# ==============================================================================
+# ОПТИМИЗАЦИЯ ПО СОСТОЯНИЮ СНА (SLEEPING)
+# ==============================================================================
+
+func _on_sleeping_state_changed() -> void:
+	var is_awake := not _parent_body.sleeping
+	
+	# Когда объект неподвижно лежит и физический движок переводит его в режим сна,
+	# _physics_process полностью отключается (0% нагрузки на процессор).
+	set_physics_process(is_awake)
+	
+	if is_awake:
+		# При пробуждении сразу актуализируем скорости, чтобы первый кадр не считался с нулями.
+		_prev_linear_vel = _parent_body.linear_velocity
+		_prev_angular_vel = _parent_body.angular_velocity
+	else:
+		# При засыпании обнуляем сохраненные значения.
+		_prev_linear_vel = Vector3.ZERO
+		_prev_angular_vel = Vector3.ZERO
+
+
+# ==============================================================================
+# ФИЗИЧЕСКИЙ ЦИКЛ (ОТСЛЕЖИВАНИЕ СКОРОСТИ И "ШЛЕПКА" ПЛОСКОСТЬЮ)
+# ==============================================================================
 
 func _physics_process(_delta: float) -> void:
-	# Читаем скорость у родительского RigidBody3D до удара
-	_prev_velocity = _parent_body.linear_velocity
+	var curr_lin := _parent_body.linear_velocity
+	var curr_ang := _parent_body.angular_velocity
 
-func _on_parent_body_entered(_body: Node) -> void:
-	if not _can_play_sound:
+	# Если цилиндр УЖЕ касается пола (например, зацепился одним краем нижнего обода,
+	# из-за чего body_entered сработал раньше со слабой скоростью), но в этот кадр 
+	# резко выровнялся и "шлепнулся" всей плоскостью — ловим резкое гашение 
+	# угловой или линейной скорости за один физический тик.
+	if _contact_count > 0:
+		var ang_drop_sq := (_prev_angular_vel - curr_ang).length_squared() * angular_weight
+		var lin_drop_sq := (_prev_linear_vel - curr_lin).length_squared()
+		var max_drop_sq := maxf(ang_drop_sq, lin_drop_sq)
+		
+		if max_drop_sq >= _min_speed_sq:
+			_try_play_impact(sqrt(max_drop_sq))
+
+	# Сохраняем текущие скорости для сравнения в следующем физическом кадре.
+	_prev_linear_vel = curr_lin
+	_prev_angular_vel = curr_ang
+
+
+# ==============================================================================
+# ОБРАБОТКА ВХОДА И ВЫХОДА ИЗ КОНТАКТА
+# ==============================================================================
+
+func _on_parent_body_entered(body: Node) -> void:
+	# Игнорируем игрока и его дочерние коллайдеры (руки, зоны подбора), 
+	# чтобы звук не срабатывал в момент начала броска.
+	if body.is_in_group("player") or (body.get_parent() and body.get_parent().is_in_group("player")):
 		return
 
-	var impact_speed := _prev_velocity.length()
+	# Увеличиваем счетчик активных поверхностей, с которыми соприкасается объект.
+	_contact_count += 1
 
-	if impact_speed >= min_impact_speed:
-		var weight := clampf(inverse_lerp(min_impact_speed, max_impact_speed, impact_speed), 0.0, 1.0)
-		volume_db = lerpf(-20.0, 0.0, weight)
-		pitch_scale = randf_range(0.9, 1.1)
-		play()
+	# Рассчитываем эффективную скорость удара (линейная + вращательная) 
+	# до столкновения и в момент столкновения, выбирая максимальную.
+	var prev_eff_sq := _prev_linear_vel.length_squared() + (_prev_angular_vel.length_squared() * angular_weight)
+	var curr_eff_sq := _parent_body.linear_velocity.length_squared() + (_parent_body.angular_velocity.length_squared() * angular_weight)
+	var speed_sq := maxf(prev_eff_sq, curr_eff_sq)
 
-		_can_play_sound = false
-		await get_tree().create_timer(cooldown).timeout
-		_can_play_sound = true
+	# Если в наш покоящийся объект врезался другой движущийся RigidBody3D,
+	# учитываем также его скорость.
+	if body is RigidBody3D:
+		speed_sq = maxf(speed_sq, body.linear_velocity.length_squared())
+
+	# Если скорость превысила минимальный порог — пытаемся проиграть звук.
+	if speed_sq >= _min_speed_sq:
+		_try_play_impact(sqrt(speed_sq))
+
+
+func _on_parent_body_exited(body: Node) -> void:
+	# Игнорируем выход из контакта с игроком.
+	if body.is_in_group("player") or (body.get_parent() and body.get_parent().is_in_group("player")):
+		return
+		
+	# Уменьшаем счетчик активных контактов, не давая ему уйти ниже нуля.
+	_contact_count = maxi(0, _contact_count - 1)
+
+
+# ==============================================================================
+# ВОСПРОИЗВЕДЕНИЕ ЗВУКА С УЧЕТОМ КУЛДАУНА И СИЛЫ УДАРА
+# ==============================================================================
+
+func _try_play_impact(impact_speed: float) -> void:
+	# Проверяем кулдаун по системным тикам (без создания объектов таймеров в памяти).
+	var now := Time.get_ticks_msec()
+	if now - _last_play_time < cooldown_ms:
+		return
+
+	# Запоминаем время срабатывания звука.
+	_last_play_time = now
+
+	# Нормализуем силу удара в диапазон от 0.0 (слабый удар) до 1.0 (сильный удар).
+	var weight := clampf(inverse_lerp(min_impact_speed, max_impact_speed, impact_speed), 0.0, 1.0)
+
+	# Плавно меняем громкость от -20 дБ (легкое касание) до 0 дБ (сильное падение).
+	volume_db = lerpf(-20.0, 20.0, weight)
+
+	# Добавляем случайное отклонение высоты тона (pitch) на ±10% для естественности звучания.
+	pitch_scale = randf_range(0.9, 1.1)
+
+	# Запускаем воспроизведение аудиопотока.
+	play()
